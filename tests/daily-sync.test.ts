@@ -5,7 +5,6 @@ import { createLossesHandler, createStatusHandler, createSyncHandler } from "@/l
 import {
   createDailySyncScope,
   DAILY_SYNC_DEADLINE_MS,
-  OPPORTUNITY_ROTATION_COUNTIES,
   DailySyncAlreadyRunningError,
   findDailySyncConflict,
   runDailySync,
@@ -212,8 +211,7 @@ describe("lote diário", () => {
     });
 
     expect(result.runId).toBe(99);
-    expect(result.countiesProcessed).toBe(rmbhCounties.collected.length + OPPORTUNITY_ROTATION_COUNTIES.length);
-    expect(result.opportunityRotation).toMatchObject({ start: 0, next: 0, total: OPPORTUNITY_ROTATION_COUNTIES.length });
+    expect(result.countiesProcessed).toBe(rmbhCounties.collected.length);
     expect(result.errors.some((error) => error.message.includes("API indisponível"))).toBe(true);
     expect(finishRun).toHaveBeenCalledWith(99, result, "completed");
   });

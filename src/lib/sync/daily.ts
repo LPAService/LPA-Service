@@ -22,13 +22,6 @@ export const DAILY_SYNC_TIMEOUT_MS = DAILY_SYNC_DEADLINE_MS;
 export const DAILY_SYNC_RUNNING_WINDOW_MS = 330_000;
 const DAILY_SYNC_LOCK_KEY = 849_016_275;
 
-const RMBH_COUNTY_IDS = new Set(rmbhCounties.collected.map((county) => county.idCounty));
-// Municipios fora da RMBH entram em rodizio: cada execucao continua de onde a anterior parou,
-// com o tempo que sobrar depois das cotacoes e da RMBH.
-export const OPPORTUNITY_ROTATION_COUNTIES = mgCounties.counties
-  .filter((county) => !RMBH_COUNTY_IDS.has(county.idCounty))
-  .sort((left, right) => left.idCounty - right.idCounty);
-
 export type DailySyncOptions = {
   counties?: QuotationCounty[];
 };
@@ -46,7 +39,6 @@ export type DailySyncSummary = {
   errors: CollectionError[];
   durationMs: number;
   countiesProcessed: number;
-  opportunityRotation?: { start: number; processed: number; next: number; total: number };
   quotationRun?: {
     found: number;
     fetched?: number;
@@ -105,7 +97,6 @@ type DailySyncDependencies = {
     errors: string[];
   }>;
   loadReferenceCatalog?: () => Promise<CescomCatalogLoadResult>;
-  loadRotationCursor?: () => Promise<number>;
   now?: () => number;
   timeoutMs?: number;
 };
@@ -182,20 +173,8 @@ export async function runDailySync(
       }
     }
 
-    const rotationTotal = OPPORTUNITY_ROTATION_COUNTIES.length;
-    const rotationStart = scope.counties || rotationTotal === 0
-      ? 0
-      : normalizeRotationCursor(await activeDependencies.loadRotationCursor?.(), rotationTotal);
-    const rotated = scope.counties
-      ? []
-      : [...OPPORTUNITY_ROTATION_COUNTIES.slice(rotationStart), ...OPPORTUNITY_ROTATION_COUNTIES.slice(0, rotationStart)];
-    const rmbhQueue = scope.counties ?? rmbhCounties.collected;
-    let rotatedProcessed = 0;
-
-    for (const county of [...rmbhQueue, ...rotated]) {
+    for (const county of scope.counties ?? rmbhCounties.collected) {
       if (now() - startedAt >= timeoutMs) {
-        // Fim do tempo no rodizio e esperado (o cursor continua amanha); nao e erro.
-        if (!scope.counties && !RMBH_COUNTY_IDS.has(county.idCounty)) break;
         summary.errors.push({
           message: `Limite de tempo atingido antes de ${county.name}; próxima execução continuará pelo incremental.`
         });
@@ -220,16 +199,6 @@ export async function runDailySync(
       }
 
       summary.countiesProcessed += 1;
-      if (!RMBH_COUNTY_IDS.has(county.idCounty) && !scope.counties) rotatedProcessed += 1;
-    }
-
-    if (!scope.counties && rotationTotal > 0) {
-      summary.opportunityRotation = {
-        start: rotationStart,
-        processed: rotatedProcessed,
-        next: (rotationStart + rotatedProcessed) % rotationTotal,
-        total: rotationTotal
-      };
     }
 
     summary.durationMs = now() - startedAt;
@@ -312,10 +281,6 @@ function parseDailySyncMode(mode: string) {
   return ids.length > 0 ? ids : undefined;
 }
 
-function normalizeRotationCursor(value: number | undefined, total: number) {
-  return Number.isInteger(value) && (value as number) >= 0 ? (value as number) % total : 0;
-}
-
 function countyName(idCounty: number) {
   const county = mgCounties.counties.find((candidate) => candidate.idCounty === idCounty) ??
     rmbhCounties.counties.find((candidate) => candidate.idCounty === idCounty) ??
@@ -375,23 +340,9 @@ async function createDefaultDependencies(startedAt: number, scope: DailySyncScop
           newCount: summary.new,
           updatedCount: summary.updated,
           errorCount: summary.errors.length,
-          errors: summary.errors,
-          cursor: summary.opportunityRotation ? { opportunityRotationNext: summary.opportunityRotation.next } : undefined
+          errors: summary.errors
         })
         .where(eq(collectionRuns.id, runId));
-    },
-    async loadRotationCursor() {
-      const rows = await db
-        .select({ cursor: collectionRuns.cursor })
-        .from(collectionRuns)
-        .where(and(eq(collectionRuns.mode, "daily_sync"), eq(collectionRuns.status, "completed")))
-        .orderBy(desc(collectionRuns.id))
-        .limit(5);
-      for (const row of rows) {
-        const next = (row.cursor as { opportunityRotationNext?: unknown } | null)?.opportunityRotationNext;
-        if (typeof next === "number") return next;
-      }
-      return 0;
     },
     async collectCounty(county) {
       return collectOpportunities(client, undefined, {

@@ -306,6 +306,8 @@ export async function collectOpenQuotations(options: CollectQuotationsOptions = 
   if (!options.counties) {
     const listingStartedAt = (options.nowFn ?? Date.now)();
     const records = await client.listAllOpenQuotations();
+    // listagem vazia = resposta suspeita; nunca reconciliar (fecharia todas as cotacoes abertas)
+    if (records.length === 0) throw new Error("Varredura estadual retornou 0 cotacoes abertas; coleta abortada sem fechar nada.");
     const plan = await planStatewideCollection(records, repository);
     // a varredura estadual (~47s para ~3.100 cotacoes) consome parte do orcamento de tempo
     const listingMs = (options.nowFn ?? Date.now)() - listingStartedAt;
