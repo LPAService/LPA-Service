@@ -20,6 +20,13 @@ const migrationFiles = readdirSync(resolve(process.cwd(), "drizzle"))
 const dbTestLockKey = 941_445_019; // different from bids test
 
 describe("escolas integration", () => {
+  const originalScope = process.env.SCOPE_REGION;
+  beforeAll(() => { process.env.SCOPE_REGION = "rmbh"; });
+  afterAll(() => {
+    if (originalScope === undefined) delete process.env.SCOPE_REGION;
+    else process.env.SCOPE_REGION = originalScope;
+  });
+
   let pool: Pool;
 
   beforeAll(async () => {
@@ -132,6 +139,27 @@ describe("escolas integration", () => {
     const { getSchoolOpportunities } = await import("@/lib/data/schools");
     const rows = await getSchoolOpportunities(3_000_000_000);
     expect(rows).toEqual([]);
+  });
+
+  it("sem SCOPE_REGION cobre Minas inteira e pagina", async () => {
+    delete process.env.SCOPE_REGION;
+    try {
+      const { listSchools, summarizeSchools, listSchoolCities } = await import("@/lib/data/schools");
+      const all = await listSchools();
+      expect(all.length).toBe(3);
+      const first = await listSchools({ page: 1, pageSize: 2 });
+      const second = await listSchools({ page: 2, pageSize: 2 });
+      expect(first.length).toBe(2);
+      expect(second.length).toBe(1);
+      expect((await summarizeSchools()).totalSchools).toBe(3);
+      const cities = await listSchoolCities();
+      expect(cities.length).toBe(3);
+      expect((await listSchoolCities("contag")).sort()).toEqual(["Contagem"]);
+      // busca por trecho quando nao ha cidade com o nome exato
+      expect((await listSchools({ city: "contag" })).length).toBe(1);
+    } finally {
+      process.env.SCOPE_REGION = "rmbh";
+    }
   });
 
   it("listSchoolCities returns distinct sorted cities", async () => {

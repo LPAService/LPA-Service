@@ -1,4 +1,5 @@
 import { sql, type SQL } from "drizzle-orm";
+import { isAllMinasScope } from "@/lib/scope";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import type { NormalizedOpportunity, OpportunityItem } from "@/lib/contracts/opportunity";
 import { categories, quotationItems, quotations, watchedQuotations } from "@/lib/db/schema";
@@ -198,7 +199,7 @@ function buildWhere(filters: OpportunityFilters) {
   const query = clean(filters.query);
   const situation = ["actionable", "blocked", "closed", "watched", "all"].includes(filters.situation ?? "") ? filters.situation : "open";
   if (city) {
-    if (!rmbhCityNames.has(normalizeScopeCity(city))) conditions.push(sql`false`);
+    if (!isAllMinasScope() && !rmbhCityNames.has(normalizeScopeCity(city))) conditions.push(sql`false`);
     else conditions.push(sql`lower(${quotations.countyName}) = lower(${city})`);
   }
   if (category) conditions.push(sql`lower(${categories.slug}) = lower(${category})`);
@@ -236,7 +237,7 @@ function buildWhere(filters: OpportunityFilters) {
 }
 
 function scopeWhere() {
-  if (process.env.SCOPE_REGION?.trim().toLowerCase() === "all") return sql`true`;
+  if (isAllMinasScope()) return sql`true`;
   return sql`${quotations.idCounty} in (${sql.join(rmbhCountyIds.map((id) => sql`${id}`), sql`, `)})`;
 }
 

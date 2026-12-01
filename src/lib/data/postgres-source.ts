@@ -1,4 +1,5 @@
 import { sql, type SQL } from "drizzle-orm";
+import { isAllMinasScope } from "@/lib/scope";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import type {
   NormalizedOpportunity,
@@ -288,7 +289,7 @@ function buildWhere(filters: OpportunityFilters, scope: ScopeRegion) {
 type ScopeRegion = "all" | "rmbh";
 
 function getScopeRegion(): ScopeRegion {
-  return process.env.SCOPE_REGION?.trim().toLowerCase() === "all" ? "all" : "rmbh";
+  return isAllMinasScope() ? "all" : "rmbh";
 }
 
 function buildScopeWhere(scope: ScopeRegion): SQL {

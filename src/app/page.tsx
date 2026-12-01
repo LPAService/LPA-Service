@@ -8,12 +8,14 @@ import { getCurrentUserId } from "@/lib/session";
 import { quotationSituation } from "@/lib/export/http";
 import { watchStore } from "@/lib/watch";
 import rmbhCounties from "@/lib/collector/rmbh-counties.json";
+import mgCounties from "@/lib/collector/mg-counties.json";
+import { isAllMinasScope } from "@/lib/scope";
 import { db } from "@/lib/db";
 import { describeFreshness, loadCollectionFreshness } from "@/lib/data/freshness";
 
 // Quantos municípios a coleta diária realmente cobre. Estava fixo em "7"
 // enquanto o coletor já varria 10 — número errado na tela é pior que nenhum.
-const COLLECTED_COUNTIES = rmbhCounties.collected.length;
+const COLLECTED_COUNTIES = isAllMinasScope() ? mgCounties.total : rmbhCounties.collected.length;
 
 type PageProps = { searchParams?: Promise<Record<string, string | string[] | undefined>> };
 const PAGE_SIZE = 18;

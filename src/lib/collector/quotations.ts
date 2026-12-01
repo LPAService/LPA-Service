@@ -6,6 +6,7 @@ import { summarize } from "@/lib/parsing/summarize";
 import { collectionRuns, quotationItems, quotations } from "@/lib/db/schema";
 import * as dbSchema from "@/lib/db/schema";
 import rmbhCounties from "@/lib/collector/rmbh-counties.json";
+import mgCounties from "@/lib/collector/mg-counties.json";
 import { analyzeProposalBlock } from "@/lib/collector/proposal-block";
 import { upsertBidForEnviQuotation } from "@/lib/collector/bids";
 import { extractReferencePrice } from "@/lib/parsing/reference-price";
@@ -18,6 +19,7 @@ const DEFAULT_TIME_BUDGET_MS = 240_000;
 const DEFAULT_TIME_BUDGET_RESERVE_MS = 15_000;
 const TIER1_ORDER = ["Ibirité", "Contagem", "Betim", "Belo Horizonte"];
 const OPEN_SUPPLIER_STATUS = "NAEN";
+const STATEWIDE_PAGE_SIZE = 100;
 const REQUIRED_CHANGE_SIGNAL_KEYS = ["dtProposalSubmission", "budgetStatus", "supplierStatus"] as const;
 const CHANGE_SIGNAL_KEYS = [
   "idSupplier",
@@ -195,6 +197,24 @@ export class AuthenticatedSgdClient {
     });
   }
 
+  /**
+   * Lista TODAS as cotacoes abertas (NAEN) do estado, sem filtro de municipio.
+   * Uma varredura de ~31 paginas de 100 substitui ~850 chamadas por municipio.
+   */
+  async listAllOpenQuotations(pageSize = STATEWIDE_PAGE_SIZE, maxPages = 200) {
+    const all: SummaryRecord[] = [];
+    for (let page = 1; page <= maxPages; page += 1) {
+      const response = await this.getJson<Paginated<SummaryRecord>>("/budget-proposal/summary-by-supplier-profile", {
+        "filter.supplierStatus": `$eq:${OPEN_SUPPLIER_STATUS}`,
+        page,
+        limit: pageSize
+      });
+      all.push(...response.data);
+      if (response.data.length === 0 || page >= (response.meta?.totalPages ?? page)) break;
+    }
+    return all;
+  }
+
   async listRejectedQuotations(page: number, limit = DEFAULT_PAGE_SIZE) {
     return this.getJson<Paginated<SummaryRecord>>("/budget-proposal/summary-by-supplier-profile", {
       "filter.supplierStatus": "$eq:RECU",
@@ -281,7 +301,82 @@ export async function collectOpenQuotations(options: CollectQuotationsOptions = 
     sleepFn: options.sleepFn
   });
   await client.login();
-  return collectOpenQuotationsWithClient(client, new DrizzleQuotationRepository(db), options);
+  const repository = new DrizzleQuotationRepository(db);
+  // Sem municipios explicitos: cobertura de Minas inteira por varredura unica do estado.
+  if (!options.counties) {
+    const listingStartedAt = (options.nowFn ?? Date.now)();
+    const records = await client.listAllOpenQuotations();
+    const plan = await planStatewideCollection(records, repository);
+    // a varredura estadual (~47s para ~3.100 cotacoes) consome parte do orcamento de tempo
+    const listingMs = (options.nowFn ?? Date.now)() - listingStartedAt;
+    const budget = options.timeBudgetMs ?? DEFAULT_TIME_BUDGET_MS;
+    return collectOpenQuotationsWithClient(plan.client(client), repository, {
+      ...options,
+      counties: plan.counties,
+      timeBudgetMs: budget > 0 ? Math.max(budget - listingMs, (options.timeBudgetReserveMs ?? DEFAULT_TIME_BUDGET_RESERVE_MS) + 5_000) : budget
+    });
+  }
+  return collectOpenQuotationsWithClient(client, repository, options);
+}
+
+/**
+ * Agrupa a listagem estadual por municipio e devolve o plano de coleta:
+ * - municipios com cotacao aberta agora (fila de trabalho) mais os que tem cotacao aberta
+ *   no banco e sumiram da listagem (precisam ser reconciliados/fechados);
+ * - municipios sem nada aberto em nenhum dos dois lados nao geram chamada alguma.
+ * Ordem estavel (tier1, depois idCounty) para o cursor de retomada funcionar entre execucoes.
+ */
+export async function planStatewideCollection(
+  records: SummaryRecord[],
+  repository: Pick<QuotationRepository, "listCountiesWithOpenQuotations">
+) {
+  const byCounty = new Map<number, SummaryRecord[]>();
+  const names = new Map<number, string>();
+  for (const record of records) {
+    if (typeof record.idCounty !== "number") continue;
+    const list = byCounty.get(record.idCounty) ?? [];
+    list.push(record);
+    byCounty.set(record.idCounty, list);
+    if (record.countyName) names.set(record.idCounty, record.countyName);
+  }
+  for (const known of await repository.listCountiesWithOpenQuotations?.() ?? []) {
+    if (!names.has(known.idCounty)) names.set(known.idCounty, known.name);
+  }
+  for (const id of names.keys()) {
+    if (!names.get(id)) names.set(id, mgCountyName(id) ?? String(id));
+  }
+  const counties: QuotationCounty[] = [...names.entries()]
+    .map(([idCounty, name]) => ({ idCounty, name }))
+    .sort((left, right) => {
+      const leftIndex = TIER1_ORDER.indexOf(left.name);
+      const rightIndex = TIER1_ORDER.indexOf(right.name);
+      const leftRank = leftIndex === -1 ? 99 : leftIndex;
+      const rightRank = rightIndex === -1 ? 99 : rightIndex;
+      return leftRank - rightRank || left.idCounty - right.idCounty;
+    });
+
+  return {
+    counties,
+    totalOpen: records.length,
+    client<T extends Pick<AuthenticatedSgdClient, "getBudgetDetail" | "listBudgetItems">>(base: T) {
+      return {
+        getBudgetDetail: base.getBudgetDetail.bind(base),
+        listBudgetItems: base.listBudgetItems.bind(base),
+        async listOpenQuotations(county: QuotationCounty, page: number, limit = DEFAULT_PAGE_SIZE): Promise<Paginated<SummaryRecord>> {
+          const list = byCounty.get(county.idCounty) ?? [];
+          const totalPages = Math.ceil(list.length / limit);
+          return {
+            data: list.slice((page - 1) * limit, page * limit),
+            meta: { totalItems: list.length, currentPage: page, totalPages }
+          } as Paginated<SummaryRecord>;
+        }
+      };
+    }
+  };
+}
+
+function mgCountyName(idCounty: number) {
+  return mgCounties.counties.find((county) => county.idCounty === idCounty)?.name;
 }
 
 export async function collectOpenQuotationsWithClient(
@@ -459,7 +554,7 @@ export function defaultTier1Counties() {
 export function selectCounties(input?: string) {
   if (!input) return defaultTier1Counties();
   const tokens = input.split(",").map((token) => token.trim()).filter(Boolean);
-  const all = [...rmbhCounties.counties, ...rmbhCounties.priority];
+  const all = [...rmbhCounties.counties, ...rmbhCounties.priority, ...mgCounties.counties];
   const unknown: string[] = [];
   const selected = tokens.flatMap((token) => {
     const byId = all.find((county) => String(county.idCounty) === token);
@@ -611,6 +706,7 @@ export type QuotationRepository = {
   shouldFetchQuotation(record: SummaryRecord): Promise<boolean>;
   upsertQuotation(record: QuotationRecord): Promise<"new" | "updated">;
   reconcileCountyListing(countyId: number, openExternalIds: string[]): Promise<number>;
+  listCountiesWithOpenQuotations?(): Promise<QuotationCounty[]>;
 };
 
 export class DrizzleQuotationRepository implements QuotationRepository {
@@ -654,6 +750,18 @@ export class DrizzleQuotationRepository implements QuotationRepository {
       .where(eq(quotations.externalId, buildQuotationExternalId(record)))
       .limit(1);
     return existing ? shouldRefreshQuotationFromListing(record, existing.rawJson) : true;
+  }
+
+  async listCountiesWithOpenQuotations() {
+    const result = await this.database.execute<{ id_county: number; county_name: string | null }>(sql`
+      select id_county, max(county_name) as county_name
+        from ${quotations}
+       where id_county is not null
+         and no_longer_listed_at is null
+         and proposal_deadline >= now()
+       group by id_county
+    `);
+    return result.rows.map((row) => ({ idCounty: row.id_county, name: row.county_name ?? String(row.id_county) }));
   }
 
   async reconcileCountyListing(countyId: number, openExternalIds: string[]) {

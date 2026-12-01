@@ -19,6 +19,13 @@ const migrationFiles = readdirSync(resolve(process.cwd(), "drizzle"))
 const dbTestLockKey = 941_445_001;
 
 describe("PostgresOpportunitySource", () => {
+  const originalScope = process.env.SCOPE_REGION;
+  beforeAll(() => { process.env.SCOPE_REGION = "rmbh"; });
+  afterAll(() => {
+    if (originalScope === undefined) delete process.env.SCOPE_REGION;
+    else process.env.SCOPE_REGION = originalScope;
+  });
+
   let pool: Pool;
   let database: NodePgDatabase<typeof schema>;
 

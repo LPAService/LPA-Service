@@ -1,4 +1,5 @@
 import { sql, type SQL } from "drizzle-orm";
+import { isAllMinasScope } from "@/lib/scope";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import rmbhCounties from "@/lib/collector/rmbh-counties.json";
 import { items, opportunities, quotations, schools } from "@/lib/db/schema";
@@ -481,7 +482,7 @@ function quotationItemsReferenceValue(): SQL {
 }
 
 function opportunityScopeWhere(): SQL {
-  if (process.env.SCOPE_REGION?.trim().toLowerCase() === "all") return sql`true`;
+  if (isAllMinasScope()) return sql`true`;
 
   const countyIds = sql.join(rmbhCountyIds.map((id) => sql`${id}`), sql`, `);
   const cityNames = sql.join(
@@ -495,7 +496,7 @@ function opportunityScopeWhere(): SQL {
 }
 
 function quotationScopeWhere(): SQL {
-  if (process.env.SCOPE_REGION?.trim().toLowerCase() === "all") return sql`true`;
+  if (isAllMinasScope()) return sql`true`;
   return sql`${quotations.idCounty} in (${sql.join(rmbhCountyIds.map((id) => sql`${id}`), sql`, `)})`;
 }
 

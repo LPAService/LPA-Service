@@ -7,8 +7,11 @@ import {
   userSchoolFavorites,
 } from "@/lib/db/schema";
 import rmbhCounties from "@/lib/collector/rmbh-counties.json";
+import { isAllMinasScope } from "@/lib/scope";
 
 const rmbhCountyIds = rmbhCounties.counties.map((c) => c.idCounty);
+
+export const SCHOOLS_PAGE_SIZE = 24;
 
 export const INT4_MAX = 2_147_483_647;
 
@@ -46,6 +49,9 @@ export async function listSchools(filters?: {
   query?: string;
   userId?: number | null;
   favoritesOnly?: boolean;
+  /** Pagina (1-based) e tamanho. Sem `page`, devolve tudo (uso interno/testes). */
+  page?: number;
+  pageSize?: number;
 }): Promise<SchoolWithCounts[]> {
   const userId = validUserId(filters?.userId);
   if (filters?.favoritesOnly && userId === null) return [];
@@ -58,7 +64,7 @@ export async function listSchools(filters?: {
 
   if (filters?.city?.trim()) {
     conditions.push(
-      sql`lower(s.city) = lower(${filters.city.trim()})`
+      cityCondition(filters.city.trim())
     );
   }
 
@@ -100,9 +106,56 @@ export async function listSchools(filters?: {
     ) topp on true
     where ${where}
     order by oq.open_quotations desc, tq.total_quotations desc, s.name asc
+    ${limitSql(filters?.page, filters?.pageSize)}
   `);
 
   return result.rows.map(mapSchoolRow);
+}
+
+/** Nome exato da cidade se existir; senao, busca por trecho do nome. */
+function cityCondition(term: string) {
+  return sql`(lower(s.city) = lower(${term}) or (
+    strpos(lower(s.city), lower(${term})) > 0
+    and not exists (select 1 from ${schools} sx where lower(sx.city) = lower(${term}))
+  ))`;
+}
+
+function limitSql(page?: number, pageSize?: number) {
+  if (page === undefined) return sql``;
+  const size = Math.min(Math.max(Math.floor(pageSize ?? SCHOOLS_PAGE_SIZE), 1), 100);
+  const offset = (Math.max(Math.floor(page), 1) - 1) * size;
+  return sql`limit ${size} offset ${offset}`;
+}
+
+export type SchoolsSummary = { totalSchools: number; totalOpen: number };
+
+/** Totais do filtro atual (sem carregar as escolas): usados no cabecalho e na paginacao. */
+export async function summarizeSchools(filters?: {
+  city?: string;
+  query?: string;
+  userId?: number | null;
+  favoritesOnly?: boolean;
+}): Promise<SchoolsSummary> {
+  const userId = validUserId(filters?.userId);
+  if (filters?.favoritesOnly && userId === null) return { totalSchools: 0, totalOpen: 0 };
+  const conditions = [scopeWhere()];
+  if (filters?.favoritesOnly && userId !== null) conditions.push(favoriteSql(userId));
+  if (filters?.city?.trim()) conditions.push(cityCondition(filters.city.trim()));
+  if (filters?.query?.trim()) conditions.push(sql`strpos(lower(s.name), lower(${filters.query.trim()})) > 0`);
+  const result = await db.execute<{ total_schools: number; total_open: number }>(sql`
+    select
+      count(*)::integer as total_schools,
+      coalesce(sum((
+        select count(*) from ${quotations} q
+         where q.id_school = s.id_school
+           and q.proposal_deadline >= now()
+           and q.no_longer_listed_at is null
+      )), 0)::integer as total_open
+    from ${schools} s
+    where ${sql.join(conditions, sql` and `)}
+  `);
+  const row = result.rows[0];
+  return { totalSchools: row?.total_schools ?? 0, totalOpen: row?.total_open ?? 0 };
 }
 
 /**
@@ -359,18 +412,26 @@ export function isQuotationOpen(row: SchoolQuotationRow, now = new Date()) {
   return deadline.getTime() >= now.getTime();
 }
 
-/** Get distinct cities from schools scoped to RMBH. */
-export async function listSchoolCities(): Promise<string[]> {
+/**
+ * Cidades para sugestao no filtro. Sem `prefix`, as mais cheias (limite); com `prefix`,
+ * as que contem o texto. Nunca devolve as ~850 de uma vez.
+ */
+export async function listSchoolCities(prefix?: string, limit = 50): Promise<string[]> {
+  const term = prefix?.trim();
   const result = await db.execute<{ city: string }>(sql`
-    select distinct s.city
+    select s.city
     from ${schools} s
     where ${scopeWhere()} and s.city is not null
-    order by s.city
+      ${term ? sql`and strpos(lower(s.city), lower(${term})) > 0` : sql``}
+    group by s.city
+    order by count(*) desc, s.city
+    limit ${Math.min(Math.max(limit, 1), 200)}
   `);
-  return result.rows.map((r) => r.city);
+  return result.rows.map((r) => r.city).sort((a, b) => a.localeCompare(b, "pt-BR"));
 }
 
 function scopeWhere() {
+  if (isAllMinasScope()) return sql`true`;
   return sql`s.id_county in (${sql.join(
     rmbhCountyIds.map((id) => sql`${id}`),
     sql`, `

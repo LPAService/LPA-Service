@@ -1,0 +1,3415 @@
+{
+ "source": "GET /public/portal/filters?portalSlug=mg (counties)",
+ "updatedAt": "2026-12-01",
+ "total": 852,
+ "counties": [
+  {
+   "idCounty": 2042,
+   "name": "Morro do Pilar"
+  },
+  {
+   "idCounty": 2043,
+   "name": "Morro da Garça"
+  },
+  {
+   "idCounty": 2044,
+   "name": "Morada Nova de Minas"
+  },
+  {
+   "idCounty": 2045,
+   "name": "Montezuma"
+  },
+  {
+   "idCounty": 2046,
+   "name": "Montes Claros"
+  },
+  {
+   "idCounty": 2047,
+   "name": "Monte Sião"
+  },
+  {
+   "idCounty": 2048,
+   "name": "Monte Santo de Minas"
+  },
+  {
+   "idCounty": 2049,
+   "name": "Monte Formoso"
+  },
+  {
+   "idCounty": 2050,
+   "name": "Monte Carmelo"
+  },
+  {
+   "idCounty": 2051,
+   "name": "Monte Belo"
+  },
+  {
+   "idCounty": 2052,
+   "name": "Monte Azul"
+  },
+  {
+   "idCounty": 2053,
+   "name": "Monte Alegre de Minas"
+  },
+  {
+   "idCounty": 2054,
+   "name": "Montalvânia"
+  },
+  {
+   "idCounty": 2055,
+   "name": "Monsenhor Paulo"
+  },
+  {
+   "idCounty": 2056,
+   "name": "Monjolos"
+  },
+  {
+   "idCounty": 2057,
+   "name": "Moema"
+  },
+  {
+   "idCounty": 2058,
+   "name": "Moeda"
+  },
+  {
+   "idCounty": 2059,
+   "name": "Miravânia"
+  },
+  {
+   "idCounty": 2060,
+   "name": "Miraí"
+  },
+  {
+   "idCounty": 2061,
+   "name": "Miradouro"
+  },
+  {
+   "idCounty": 2062,
+   "name": "Mirabela"
+  },
+  {
+   "idCounty": 2063,
+   "name": "Minduri"
+  },
+  {
+   "idCounty": 2064,
+   "name": "Minas Novas"
+  },
+  {
+   "idCounty": 2065,
+   "name": "Mesquita"
+  },
+  {
+   "idCounty": 2066,
+   "name": "Mercês"
+  },
+  {
+   "idCounty": 2067,
+   "name": "Mendes Pimentel"
+  },
+  {
+   "idCounty": 2068,
+   "name": "Medina"
+  },
+  {
+   "idCounty": 2069,
+   "name": "Medeiros"
+  },
+  {
+   "idCounty": 2070,
+   "name": "Matutina"
+  },
+  {
+   "idCounty": 2071,
+   "name": "Matozinhos"
+  },
+  {
+   "idCounty": 2072,
+   "name": "Mato Verde"
+  },
+  {
+   "idCounty": 2073,
+   "name": "Matipó"
+  },
+  {
+   "idCounty": 2074,
+   "name": "Matias Cardoso"
+  },
+  {
+   "idCounty": 2075,
+   "name": "Matias Barbosa"
+  },
+  {
+   "idCounty": 2076,
+   "name": "Mathias Lobato"
+  },
+  {
+   "idCounty": 2077,
+   "name": "Mateus Leme"
+  },
+  {
+   "idCounty": 2078,
+   "name": "Materlândia"
+  },
+  {
+   "idCounty": 2079,
+   "name": "Mata Verde"
+  },
+  {
+   "idCounty": 2080,
+   "name": "Martins Soares"
+  },
+  {
+   "idCounty": 2081,
+   "name": "Martinho Campos"
+  },
+  {
+   "idCounty": 2082,
+   "name": "Marmelópolis"
+  },
+  {
+   "idCounty": 2083,
+   "name": "Marliéria"
+  },
+  {
+   "idCounty": 2084,
+   "name": "Maripá de Minas"
+  },
+  {
+   "idCounty": 2085,
+   "name": "Mário Campos"
+  },
+  {
+   "idCounty": 2086,
+   "name": "Marilac"
+  },
+  {
+   "idCounty": 2087,
+   "name": "Mariana"
+  },
+  {
+   "idCounty": 2088,
+   "name": "Maria da Fé"
+  },
+  {
+   "idCounty": 2089,
+   "name": "Maravilhas"
+  },
+  {
+   "idCounty": 2090,
+   "name": "Mar de Espanha"
+  },
+  {
+   "idCounty": 2091,
+   "name": "Mantena"
+  },
+  {
+   "idCounty": 2092,
+   "name": "Manhumirim"
+  },
+  {
+   "idCounty": 2093,
+   "name": "Manhuaçu"
+  },
+  {
+   "idCounty": 2094,
+   "name": "Manga"
+  },
+  {
+   "idCounty": 2095,
+   "name": "Mamonas"
+  },
+  {
+   "idCounty": 2096,
+   "name": "Malacacheta"
+  },
+  {
+   "idCounty": 2097,
+   "name": "Madre de Deus de Minas"
+  },
+  {
+   "idCounty": 2098,
+   "name": "Machado"
+  },
+  {
+   "idCounty": 2099,
+   "name": "Machacalis"
+  },
+  {
+   "idCounty": 2100,
+   "name": "Luz"
+  },
+  {
+   "idCounty": 2101,
+   "name": "Luminárias"
+  },
+  {
+   "idCounty": 2102,
+   "name": "Luislândia"
+  },
+  {
+   "idCounty": 2103,
+   "name": "Luisburgo"
+  },
+  {
+   "idCounty": 2104,
+   "name": "Lontra"
+  },
+  {
+   "idCounty": 2105,
+   "name": "Limeira do Oeste"
+  },
+  {
+   "idCounty": 2106,
+   "name": "Lima Duarte"
+  },
+  {
+   "idCounty": 2107,
+   "name": "Liberdade"
+  },
+  {
+   "idCounty": 2108,
+   "name": "Leopoldina"
+  },
+  {
+   "idCounty": 2109,
+   "name": "Leme do Prado"
+  },
+  {
+   "idCounty": 2110,
+   "name": "Leandro Ferreira"
+  },
+  {
+   "idCounty": 2111,
+   "name": "Lavras"
+  },
+  {
+   "idCounty": 2112,
+   "name": "Lassance"
+  },
+  {
+   "idCounty": 2113,
+   "name": "Laranjal"
+  },
+  {
+   "idCounty": 2114,
+   "name": "Lamim"
+  },
+  {
+   "idCounty": 2115,
+   "name": "Lambari"
+  },
+  {
+   "idCounty": 2116,
+   "name": "Lajinha"
+  },
+  {
+   "idCounty": 2117,
+   "name": "Lagoa Santa"
+  },
+  {
+   "idCounty": 2118,
+   "name": "Lagoa Grande"
+  },
+  {
+   "idCounty": 2119,
+   "name": "Lagoa Formosa"
+  },
+  {
+   "idCounty": 2120,
+   "name": "Lagoa Dourada"
+  },
+  {
+   "idCounty": 2121,
+   "name": "Lagoa dos Patos"
+  },
+  {
+   "idCounty": 2122,
+   "name": "Lagoa da Prata"
+  },
+  {
+   "idCounty": 2123,
+   "name": "Lagamar"
+  },
+  {
+   "idCounty": 2124,
+   "name": "Ladainha"
+  },
+  {
+   "idCounty": 2125,
+   "name": "Juvenília"
+  },
+  {
+   "idCounty": 2126,
+   "name": "Juruaia"
+  },
+  {
+   "idCounty": 2127,
+   "name": "Juramento"
+  },
+  {
+   "idCounty": 2128,
+   "name": "Juiz de Fora"
+  },
+  {
+   "idCounty": 2129,
+   "name": "Juatuba"
+  },
+  {
+   "idCounty": 2130,
+   "name": "Josenópolis"
+  },
+  {
+   "idCounty": 2131,
+   "name": "José Raydan"
+  },
+  {
+   "idCounty": 2132,
+   "name": "José Gonçalves de Minas"
+  },
+  {
+   "idCounty": 2133,
+   "name": "Jordânia"
+  },
+  {
+   "idCounty": 2134,
+   "name": "Joaquim Felício"
+  },
+  {
+   "idCounty": 2135,
+   "name": "João Pinheiro"
+  },
+  {
+   "idCounty": 2136,
+   "name": "João Monlevade"
+  },
+  {
+   "idCounty": 2137,
+   "name": "Joanésia"
+  },
+  {
+   "idCounty": 2138,
+   "name": "Joaíma"
+  },
+  {
+   "idCounty": 2139,
+   "name": "Jesuânia"
+  },
+  {
+   "idCounty": 2140,
+   "name": "Jequitinhonha"
+  },
+  {
+   "idCounty": 2141,
+   "name": "Jequitibá"
+  },
+  {
+   "idCounty": 2142,
+   "name": "Jequitaí"
+  },
+  {
+   "idCounty": 2143,
+   "name": "Jequeri"
+  },
+  {
+   "idCounty": 2144,
+   "name": "Jenipapo de Minas"
+  },
+  {
+   "idCounty": 2145,
+   "name": "Jeceaba"
+  },
+  {
+   "idCounty": 2146,
+   "name": "Japonvar"
+  },
+  {
+   "idCounty": 2147,
+   "name": "Japaraíba"
+  },
+  {
+   "idCounty": 2148,
+   "name": "Januária"
+  },
+  {
+   "idCounty": 2149,
+   "name": "Janaúba"
+  },
+  {
+   "idCounty": 2150,
+   "name": "Jampruca"
+  },
+  {
+   "idCounty": 2151,
+   "name": "Jaíba"
+  },
+  {
+   "idCounty": 2152,
+   "name": "Jaguaraçu"
+  },
+  {
+   "idCounty": 2153,
+   "name": "Jacutinga"
+  },
+  {
+   "idCounty": 2154,
+   "name": "Jacuí"
+  },
+  {
+   "idCounty": 2155,
+   "name": "Jacinto"
+  },
+  {
+   "idCounty": 2156,
+   "name": "Jaboticatubas"
+  },
+  {
+   "idCounty": 2157,
+   "name": "Itutinga"
+  },
+  {
+   "idCounty": 2158,
+   "name": "Iturama"
+  },
+  {
+   "idCounty": 2159,
+   "name": "Itumirim"
+  },
+  {
+   "idCounty": 2160,
+   "name": "Ituiutaba"
+  },
+  {
+   "idCounty": 2161,
+   "name": "Itueta"
+  },
+  {
+   "idCounty": 2162,
+   "name": "Itinga"
+  },
+  {
+   "idCounty": 2163,
+   "name": "Itaverava"
+  },
+  {
+   "idCounty": 2164,
+   "name": "Itaúna"
+  },
+  {
+   "idCounty": 2165,
+   "name": "Itaú de Minas"
+  },
+  {
+   "idCounty": 2166,
+   "name": "Itatiaiuçu"
+  },
+  {
+   "idCounty": 2167,
+   "name": "Itapeva"
+  },
+  {
+   "idCounty": 2168,
+   "name": "Itapecerica"
+  },
+  {
+   "idCounty": 2169,
+   "name": "Itapagipe"
+  },
+  {
+   "idCounty": 2170,
+   "name": "Itaobim"
+  },
+  {
+   "idCounty": 2171,
+   "name": "Itanhomi"
+  },
+  {
+   "idCounty": 2172,
+   "name": "Itanhandu"
+  },
+  {
+   "idCounty": 2173,
+   "name": "Itamonte"
+  },
+  {
+   "idCounty": 2174,
+   "name": "Itamogi"
+  },
+  {
+   "idCounty": 2175,
+   "name": "Itambé do Mato Dentro"
+  },
+  {
+   "idCounty": 2176,
+   "name": "Itambacuri"
+  },
+  {
+   "idCounty": 2177,
+   "name": "Itamarati de Minas"
+  },
+  {
+   "idCounty": 2178,
+   "name": "Itamarandiba"
+  },
+  {
+   "idCounty": 2179,
+   "name": "Itajubá"
+  },
+  {
+   "idCounty": 2180,
+   "name": "Itaipé"
+  },
+  {
+   "idCounty": 2181,
+   "name": "Itaguara"
+  },
+  {
+   "idCounty": 2182,
+   "name": "Itacarambi"
+  },
+  {
+   "idCounty": 2183,
+   "name": "Itacambira"
+  },
+  {
+   "idCounty": 2184,
+   "name": "Itabirito"
+  },
+  {
+   "idCounty": 2185,
+   "name": "Itabirinha"
+  },
+  {
+   "idCounty": 2186,
+   "name": "Itabira"
+  },
+  {
+   "idCounty": 2187,
+   "name": "Iraí de Minas"
+  },
+  {
+   "idCounty": 2188,
+   "name": "Ipuiúna"
+  },
+  {
+   "idCounty": 2189,
+   "name": "Ipiaçu"
+  },
+  {
+   "idCounty": 2190,
+   "name": "Ipatinga"
+  },
+  {
+   "idCounty": 2191,
+   "name": "Ipanema"
+  },
+  {
+   "idCounty": 2192,
+   "name": "Ipaba"
+  },
+  {
+   "idCounty": 2193,
+   "name": "Inimutaba"
+  },
+  {
+   "idCounty": 2194,
+   "name": "Inhaúma"
+  },
+  {
+   "idCounty": 2195,
+   "name": "Inhapim"
+  },
+  {
+   "idCounty": 2196,
+   "name": "Ingaí"
+  },
+  {
+   "idCounty": 2197,
+   "name": "Indianópolis"
+  },
+  {
+   "idCounty": 2198,
+   "name": "Indaiabira"
+  },
+  {
+   "idCounty": 2199,
+   "name": "Inconfidentes"
+  },
+  {
+   "idCounty": 2200,
+   "name": "Imbé de Minas"
+  },
+  {
+   "idCounty": 2201,
+   "name": "Ilicínea"
+  },
+  {
+   "idCounty": 2202,
+   "name": "Ijaci"
+  },
+  {
+   "idCounty": 2203,
+   "name": "Iguatama"
+  },
+  {
+   "idCounty": 2204,
+   "name": "Igaratinga"
+  },
+  {
+   "idCounty": 2205,
+   "name": "Igarapé"
+  },
+  {
+   "idCounty": 2206,
+   "name": "Icaraí de Minas"
+  },
+  {
+   "idCounty": 2207,
+   "name": "Ibituruna"
+  },
+  {
+   "idCounty": 2208,
+   "name": "Ibitiúra de Minas"
+  },
+  {
+   "idCounty": 2209,
+   "name": "Ibirité"
+  },
+  {
+   "idCounty": 2210,
+   "name": "Ibiraci"
+  },
+  {
+   "idCounty": 2211,
+   "name": "Ibiracatu"
+  },
+  {
+   "idCounty": 2212,
+   "name": "Ibiaí"
+  },
+  {
+   "idCounty": 2213,
+   "name": "Ibiá"
+  },
+  {
+   "idCounty": 2214,
+   "name": "Ibertioga"
+  },
+  {
+   "idCounty": 2215,
+   "name": "Iapu"
+  },
+  {
+   "idCounty": 2216,
+   "name": "Heliodora"
+  },
+  {
+   "idCounty": 2217,
+   "name": "Gurinhatã"
+  },
+  {
+   "idCounty": 2218,
+   "name": "Guiricema"
+  },
+  {
+   "idCounty": 2219,
+   "name": "Guimarânia"
+  },
+  {
+   "idCounty": 2220,
+   "name": "Guidoval"
+  },
+  {
+   "idCounty": 2221,
+   "name": "Guaxupé"
+  },
+  {
+   "idCounty": 2222,
+   "name": "Guarda-Mor"
+  },
+  {
+   "idCounty": 2223,
+   "name": "Guarará"
+  },
+  {
+   "idCounty": 2224,
+   "name": "Guarani"
+  },
+  {
+   "idCounty": 2225,
+   "name": "Guaranésia"
+  },
+  {
+   "idCounty": 2226,
+   "name": "Guaraciama"
+  },
+  {
+   "idCounty": 2227,
+   "name": "Guaraciaba"
+  },
+  {
+   "idCounty": 2228,
+   "name": "Guapé"
+  },
+  {
+   "idCounty": 2229,
+   "name": "Guanhães"
+  },
+  {
+   "idCounty": 2230,
+   "name": "Grupiara"
+  },
+  {
+   "idCounty": 2231,
+   "name": "Grão Mogol"
+  },
+  {
+   "idCounty": 2232,
+   "name": "Governador Valadares"
+  },
+  {
+   "idCounty": 2233,
+   "name": "Gouveia"
+  },
+  {
+   "idCounty": 2234,
+   "name": "Gonzaga"
+  },
+  {
+   "idCounty": 2235,
+   "name": "Gonçalves"
+  },
+  {
+   "idCounty": 2236,
+   "name": "Goianá"
+  },
+  {
+   "idCounty": 2237,
+   "name": "Goiabeira"
+  },
+  {
+   "idCounty": 2238,
+   "name": "Glaucilândia"
+  },
+  {
+   "idCounty": 2239,
+   "name": "Gameleiras"
+  },
+  {
+   "idCounty": 2240,
+   "name": "Galiléia"
+  },
+  {
+   "idCounty": 2241,
+   "name": "Funilândia"
+  },
+  {
+   "idCounty": 2242,
+   "name": "Frutal"
+  },
+  {
+   "idCounty": 2243,
+   "name": "Fruta de Leite"
+  },
+  {
+   "idCounty": 2244,
+   "name": "Fronteira dos Vales"
+  },
+  {
+   "idCounty": 2245,
+   "name": "Fronteira"
+  },
+  {
+   "idCounty": 2246,
+   "name": "Frei Lagonegro"
+  },
+  {
+   "idCounty": 2247,
+   "name": "Frei Inocêncio"
+  },
+  {
+   "idCounty": 2248,
+   "name": "Frei Gaspar"
+  },
+  {
+   "idCounty": 2249,
+   "name": "Franciscópolis"
+  },
+  {
+   "idCounty": 2250,
+   "name": "Francisco Sá"
+  },
+  {
+   "idCounty": 2251,
+   "name": "Francisco Dumont"
+  },
+  {
+   "idCounty": 2252,
+   "name": "Francisco Badaró"
+  },
+  {
+   "idCounty": 2253,
+   "name": "Fortuna de Minas"
+  },
+  {
+   "idCounty": 2254,
+   "name": "Fortaleza de Minas"
+  },
+  {
+   "idCounty": 2255,
+   "name": "Formoso"
+  },
+  {
+   "idCounty": 2256,
+   "name": "Formiga"
+  },
+  {
+   "idCounty": 2257,
+   "name": "Florestal"
+  },
+  {
+   "idCounty": 2258,
+   "name": "Fervedouro"
+  },
+  {
+   "idCounty": 2259,
+   "name": "Ferros"
+  },
+  {
+   "idCounty": 2260,
+   "name": "Fernandes Tourinho"
+  },
+  {
+   "idCounty": 2261,
+   "name": "Felixlândia"
+  },
+  {
+   "idCounty": 2262,
+   "name": "Felisburgo"
+  },
+  {
+   "idCounty": 2263,
+   "name": "Felício dos Santos"
+  },
+  {
+   "idCounty": 2264,
+   "name": "Faria Lemos"
+  },
+  {
+   "idCounty": 2265,
+   "name": "Extrema"
+  },
+  {
+   "idCounty": 2266,
+   "name": "Ewbank da Câmara"
+  },
+  {
+   "idCounty": 2267,
+   "name": "Eugenópolis"
+  },
+  {
+   "idCounty": 2268,
+   "name": "Estrela do Sul"
+  },
+  {
+   "idCounty": 2269,
+   "name": "Estrela do Indaiá"
+  },
+  {
+   "idCounty": 2270,
+   "name": "Estrela Dalva"
+  },
+  {
+   "idCounty": 2271,
+   "name": "Estiva"
+  },
+  {
+   "idCounty": 2272,
+   "name": "Espírito Santo do Dourado"
+  },
+  {
+   "idCounty": 2273,
+   "name": "Espinosa"
+  },
+  {
+   "idCounty": 2274,
+   "name": "Espera Feliz"
+  },
+  {
+   "idCounty": 2275,
+   "name": "Esmeraldas"
+  },
+  {
+   "idCounty": 2276,
+   "name": "Ervália"
+  },
+  {
+   "idCounty": 2277,
+   "name": "Entre Rios de Minas"
+  },
+  {
+   "idCounty": 2278,
+   "name": "Entre Folhas"
+  },
+  {
+   "idCounty": 2279,
+   "name": "Engenheiro Navarro"
+  },
+  {
+   "idCounty": 2280,
+   "name": "Engenheiro Caldas"
+  },
+  {
+   "idCounty": 2281,
+   "name": "Elói Mendes"
+  },
+  {
+   "idCounty": 2282,
+   "name": "Durandé"
+  },
+  {
+   "idCounty": 2283,
+   "name": "Douradoquara"
+  },
+  {
+   "idCounty": 2284,
+   "name": "Doresópolis"
+  },
+  {
+   "idCounty": 2285,
+   "name": "Dores do Turvo"
+  },
+  {
+   "idCounty": 2286,
+   "name": "Dores do Indaiá"
+  },
+  {
+   "idCounty": 2287,
+   "name": "Dores de Guanhães"
+  },
+  {
+   "idCounty": 2288,
+   "name": "Dores de Campos"
+  },
+  {
+   "idCounty": 2289,
+   "name": "Dona Euzébia"
+  },
+  {
+   "idCounty": 2290,
+   "name": "Dom Viçoso"
+  },
+  {
+   "idCounty": 2291,
+   "name": "Dom Silvério"
+  },
+  {
+   "idCounty": 2292,
+   "name": "Dom Joaquim"
+  },
+  {
+   "idCounty": 2293,
+   "name": "Dom Cavati"
+  },
+  {
+   "idCounty": 2294,
+   "name": "Dom Bosco"
+  },
+  {
+   "idCounty": 2295,
+   "name": "Divisópolis"
+  },
+  {
+   "idCounty": 2296,
+   "name": "Divisa Nova"
+  },
+  {
+   "idCounty": 2297,
+   "name": "Divisa Alegre"
+  },
+  {
+   "idCounty": 2298,
+   "name": "Divinópolis"
+  },
+  {
+   "idCounty": 2299,
+   "name": "Divinolândia de Minas"
+  },
+  {
+   "idCounty": 2300,
+   "name": "Divino das Laranjeiras"
+  },
+  {
+   "idCounty": 2301,
+   "name": "Divino"
+  },
+  {
+   "idCounty": 2302,
+   "name": "Divinésia"
+  },
+  {
+   "idCounty": 2303,
+   "name": "Dionísio"
+  },
+  {
+   "idCounty": 2304,
+   "name": "Diogo de Vasconcelos"
+  },
+  {
+   "idCounty": 2305,
+   "name": "Diamantina"
+  },
+  {
+   "idCounty": 2306,
+   "name": "Desterro do Melo"
+  },
+  {
+   "idCounty": 2307,
+   "name": "Desterro de Entre Rios"
+  },
+  {
+   "idCounty": 2308,
+   "name": "Descoberto"
+  },
+  {
+   "idCounty": 2309,
+   "name": "Delta"
+  },
+  {
+   "idCounty": 2310,
+   "name": "Delfinópolis"
+  },
+  {
+   "idCounty": 2311,
+   "name": "Delfim Moreira"
+  },
+  {
+   "idCounty": 2312,
+   "name": "Datas"
+  },
+  {
+   "idCounty": 2313,
+   "name": "Curvelo"
+  },
+  {
+   "idCounty": 2314,
+   "name": "Curral de Dentro"
+  },
+  {
+   "idCounty": 2315,
+   "name": "Cuparaque"
+  },
+  {
+   "idCounty": 2316,
+   "name": "Cruzília"
+  },
+  {
+   "idCounty": 2317,
+   "name": "Cruzeiro da Fortaleza"
+  },
+  {
+   "idCounty": 2318,
+   "name": "Crucilândia"
+  },
+  {
+   "idCounty": 2319,
+   "name": "Cristina"
+  },
+  {
+   "idCounty": 2320,
+   "name": "Cristiano Otoni"
+  },
+  {
+   "idCounty": 2321,
+   "name": "Cristália"
+  },
+  {
+   "idCounty": 2322,
+   "name": "Cristais"
+  },
+  {
+   "idCounty": 2323,
+   "name": "Crisólita"
+  },
+  {
+   "idCounty": 2324,
+   "name": "Couto de Magalhães de Minas"
+  },
+  {
+   "idCounty": 2325,
+   "name": "Córrego Novo"
+  },
+  {
+   "idCounty": 2326,
+   "name": "Córrego Fundo"
+  },
+  {
+   "idCounty": 2327,
+   "name": "Córrego do Bom Jesus"
+  },
+  {
+   "idCounty": 2328,
+   "name": "Córrego Danta"
+  },
+  {
+   "idCounty": 2329,
+   "name": "Coronel Xavier Chaves"
+  },
+  {
+   "idCounty": 2330,
+   "name": "Coronel Pacheco"
+  },
+  {
+   "idCounty": 2331,
+   "name": "Coronel Murta"
+  },
+  {
+   "idCounty": 2332,
+   "name": "Coronel Fabriciano"
+  },
+  {
+   "idCounty": 2333,
+   "name": "Coromandel"
+  },
+  {
+   "idCounty": 2334,
+   "name": "Coroaci"
+  },
+  {
+   "idCounty": 2335,
+   "name": "Corinto"
+  },
+  {
+   "idCounty": 2336,
+   "name": "Cordislândia"
+  },
+  {
+   "idCounty": 2337,
+   "name": "Cordisburgo"
+  },
+  {
+   "idCounty": 2338,
+   "name": "Coração de Jesus"
+  },
+  {
+   "idCounty": 2339,
+   "name": "Coqueiral"
+  },
+  {
+   "idCounty": 2340,
+   "name": "Contagem"
+  },
+  {
+   "idCounty": 2341,
+   "name": "Consolação"
+  },
+  {
+   "idCounty": 2342,
+   "name": "Conselheiro Pena"
+  },
+  {
+   "idCounty": 2343,
+   "name": "Conselheiro Lafaiete"
+  },
+  {
+   "idCounty": 2344,
+   "name": "Conquista"
+  },
+  {
+   "idCounty": 2345,
+   "name": "Congonhas do Norte"
+  },
+  {
+   "idCounty": 2346,
+   "name": "Congonhas"
+  },
+  {
+   "idCounty": 2347,
+   "name": "Congonhal"
+  },
+  {
+   "idCounty": 2348,
+   "name": "Confins"
+  },
+  {
+   "idCounty": 2349,
+   "name": "Cônego Marinho"
+  },
+  {
+   "idCounty": 2350,
+   "name": "Conceição dos Ouros"
+  },
+  {
+   "idCounty": 2351,
+   "name": "Conceição do Rio Verde"
+  },
+  {
+   "idCounty": 2352,
+   "name": "Conceição do Pará"
+  },
+  {
+   "idCounty": 2353,
+   "name": "Conceição do Mato Dentro"
+  },
+  {
+   "idCounty": 2354,
+   "name": "Conceição de Ipanema"
+  },
+  {
+   "idCounty": 2355,
+   "name": "Conceição das Pedras"
+  },
+  {
+   "idCounty": 2356,
+   "name": "Conceição das Alagoas"
+  },
+  {
+   "idCounty": 2357,
+   "name": "Conceição da Barra de Minas"
+  },
+  {
+   "idCounty": 2358,
+   "name": "Conceição da Aparecida"
+  },
+  {
+   "idCounty": 2359,
+   "name": "Comercinho"
+  },
+  {
+   "idCounty": 2360,
+   "name": "Comendador Gomes"
+  },
+  {
+   "idCounty": 2361,
+   "name": "Coluna"
+  },
+  {
+   "idCounty": 2362,
+   "name": "Coimbra"
+  },
+  {
+   "idCounty": 2363,
+   "name": "Cláudio"
+  },
+  {
+   "idCounty": 2364,
+   "name": "Claro dos Poções"
+  },
+  {
+   "idCounty": 2365,
+   "name": "Claraval"
+  },
+  {
+   "idCounty": 2366,
+   "name": "Cipotânea"
+  },
+  {
+   "idCounty": 2367,
+   "name": "Chiador"
+  },
+  {
+   "idCounty": 2368,
+   "name": "Chapada Gaúcha"
+  },
+  {
+   "idCounty": 2369,
+   "name": "Chapada do Norte"
+  },
+  {
+   "idCounty": 2370,
+   "name": "Chalé"
+  },
+  {
+   "idCounty": 2371,
+   "name": "Chácara"
+  },
+  {
+   "idCounty": 2372,
+   "name": "Centralina"
+  },
+  {
+   "idCounty": 2373,
+   "name": "Central de Minas"
+  },
+  {
+   "idCounty": 2374,
+   "name": "Cedro do Abaeté"
+  },
+  {
+   "idCounty": 2375,
+   "name": "Caxambu"
+  },
+  {
+   "idCounty": 2376,
+   "name": "Catuti"
+  },
+  {
+   "idCounty": 2377,
+   "name": "Catuji"
+  },
+  {
+   "idCounty": 2378,
+   "name": "Catas Altas da Noruega"
+  },
+  {
+   "idCounty": 2379,
+   "name": "Catas Altas"
+  },
+  {
+   "idCounty": 2380,
+   "name": "Cataguases"
+  },
+  {
+   "idCounty": 2381,
+   "name": "Cássia"
+  },
+  {
+   "idCounty": 2382,
+   "name": "Cascalho Rico"
+  },
+  {
+   "idCounty": 2383,
+   "name": "Casa Grande"
+  },
+  {
+   "idCounty": 2384,
+   "name": "Carvalhos"
+  },
+  {
+   "idCounty": 2385,
+   "name": "Carvalhópolis"
+  },
+  {
+   "idCounty": 2386,
+   "name": "Carrancas"
+  },
+  {
+   "idCounty": 2387,
+   "name": "Carneirinho"
+  },
+  {
+   "idCounty": 2388,
+   "name": "Carmópolis de Minas"
+  },
+  {
+   "idCounty": 2389,
+   "name": "Carmo do Rio Claro"
+  },
+  {
+   "idCounty": 2390,
+   "name": "Carmo do Paranaíba"
+  },
+  {
+   "idCounty": 2391,
+   "name": "Carmo do Cajuru"
+  },
+  {
+   "idCounty": 2392,
+   "name": "Carmo de Minas"
+  },
+  {
+   "idCounty": 2393,
+   "name": "Carmo da Mata"
+  },
+  {
+   "idCounty": 2394,
+   "name": "Carmo da Cachoeira"
+  },
+  {
+   "idCounty": 2395,
+   "name": "Carmésia"
+  },
+  {
+   "idCounty": 2396,
+   "name": "Carlos Chagas"
+  },
+  {
+   "idCounty": 2397,
+   "name": "Careaçu"
+  },
+  {
+   "idCounty": 2398,
+   "name": "Carbonita"
+  },
+  {
+   "idCounty": 2399,
+   "name": "Caratinga"
+  },
+  {
+   "idCounty": 2400,
+   "name": "Carangola"
+  },
+  {
+   "idCounty": 2401,
+   "name": "Carandaí"
+  },
+  {
+   "idCounty": 2402,
+   "name": "Caranaíba"
+  },
+  {
+   "idCounty": 2403,
+   "name": "Caraí"
+  },
+  {
+   "idCounty": 2404,
+   "name": "Caputira"
+  },
+  {
+   "idCounty": 2405,
+   "name": "Capitólio"
+  },
+  {
+   "idCounty": 2406,
+   "name": "Capitão Enéas"
+  },
+  {
+   "idCounty": 2407,
+   "name": "Capitão Andrade"
+  },
+  {
+   "idCounty": 2408,
+   "name": "Capinópolis"
+  },
+  {
+   "idCounty": 2409,
+   "name": "Capim Branco"
+  },
+  {
+   "idCounty": 2410,
+   "name": "Capetinga"
+  },
+  {
+   "idCounty": 2411,
+   "name": "Capelinha"
+  },
+  {
+   "idCounty": 2412,
+   "name": "Capela Nova"
+  },
+  {
+   "idCounty": 2413,
+   "name": "Caparaó"
+  },
+  {
+   "idCounty": 2414,
+   "name": "Cantagalo"
+  },
+  {
+   "idCounty": 2415,
+   "name": "Candeias"
+  },
+  {
+   "idCounty": 2416,
+   "name": "Canápolis"
+  },
+  {
+   "idCounty": 2417,
+   "name": "São Gonçalo do Rio Abaixo"
+  },
+  {
+   "idCounty": 2418,
+   "name": "Fama"
+  },
+  {
+   "idCounty": 2419,
+   "name": "Canaã"
+  },
+  {
+   "idCounty": 2420,
+   "name": "Cana Verde"
+  },
+  {
+   "idCounty": 2421,
+   "name": "Campos Gerais"
+  },
+  {
+   "idCounty": 2422,
+   "name": "Campos Altos"
+  },
+  {
+   "idCounty": 2423,
+   "name": "Campo Florido"
+  },
+  {
+   "idCounty": 2424,
+   "name": "Campo do Meio"
+  },
+  {
+   "idCounty": 2425,
+   "name": "Campo Belo"
+  },
+  {
+   "idCounty": 2426,
+   "name": "Campo Azul"
+  },
+  {
+   "idCounty": 2427,
+   "name": "Campina Verde"
+  },
+  {
+   "idCounty": 2428,
+   "name": "Campestre"
+  },
+  {
+   "idCounty": 2429,
+   "name": "Campanha"
+  },
+  {
+   "idCounty": 2430,
+   "name": "Campanário"
+  },
+  {
+   "idCounty": 2431,
+   "name": "Cambuquira"
+  },
+  {
+   "idCounty": 2432,
+   "name": "Cambuí"
+  },
+  {
+   "idCounty": 2433,
+   "name": "São Gonçalo do Pará"
+  },
+  {
+   "idCounty": 2434,
+   "name": "São Gonçalo do Abaeté"
+  },
+  {
+   "idCounty": 2435,
+   "name": "São Geraldo do Baixio"
+  },
+  {
+   "idCounty": 2436,
+   "name": "São Geraldo da Piedade"
+  },
+  {
+   "idCounty": 2437,
+   "name": "São Geraldo"
+  },
+  {
+   "idCounty": 2438,
+   "name": "São Francisco do Glória"
+  },
+  {
+   "idCounty": 2439,
+   "name": "São Francisco de Sales"
+  },
+  {
+   "idCounty": 2440,
+   "name": "São Francisco de Paula"
+  },
+  {
+   "idCounty": 2441,
+   "name": "São Francisco"
+  },
+  {
+   "idCounty": 2442,
+   "name": "São Félix de Minas"
+  },
+  {
+   "idCounty": 2443,
+   "name": "São Domingos do Prata"
+  },
+  {
+   "idCounty": 2444,
+   "name": "São Domingos das Dores"
+  },
+  {
+   "idCounty": 2445,
+   "name": "São Brás do Suaçuí"
+  },
+  {
+   "idCounty": 2446,
+   "name": "São Bento Abade"
+  },
+  {
+   "idCounty": 2447,
+   "name": "Santos Dumont"
+  },
+  {
+   "idCounty": 2448,
+   "name": "Santo Hipólito"
+  },
+  {
+   "idCounty": 2449,
+   "name": "Santo Antônio do Rio Abaixo"
+  },
+  {
+   "idCounty": 2450,
+   "name": "Santo Antônio do Retiro"
+  },
+  {
+   "idCounty": 2451,
+   "name": "Santo Antônio do Monte"
+  },
+  {
+   "idCounty": 2452,
+   "name": "Santo Antônio do Jacinto"
+  },
+  {
+   "idCounty": 2453,
+   "name": "Santo Antônio do Itambé"
+  },
+  {
+   "idCounty": 2454,
+   "name": "Santo Antônio do Grama"
+  },
+  {
+   "idCounty": 2455,
+   "name": "Santo Antônio do Aventureiro"
+  },
+  {
+   "idCounty": 2456,
+   "name": "Santo Antônio do Amparo"
+  },
+  {
+   "idCounty": 2457,
+   "name": "Santana dos Montes"
+  },
+  {
+   "idCounty": 2458,
+   "name": "Santana do Riacho"
+  },
+  {
+   "idCounty": 2459,
+   "name": "Santana do Paraíso"
+  },
+  {
+   "idCounty": 2460,
+   "name": "Santana do Manhuaçu"
+  },
+  {
+   "idCounty": 2461,
+   "name": "Santana do Jacaré"
+  },
+  {
+   "idCounty": 2462,
+   "name": "Santana do Garambéu"
+  },
+  {
+   "idCounty": 2463,
+   "name": "Santana do Deserto"
+  },
+  {
+   "idCounty": 2464,
+   "name": "Santana de Pirapama"
+  },
+  {
+   "idCounty": 2465,
+   "name": "Santana de Cataguases"
+  },
+  {
+   "idCounty": 2466,
+   "name": "Santana da Vargem"
+  },
+  {
+   "idCounty": 2467,
+   "name": "Santa Vitória"
+  },
+  {
+   "idCounty": 2468,
+   "name": "Santa Rosa da Serra"
+  },
+  {
+   "idCounty": 2469,
+   "name": "Santa Rita do Sapucaí"
+  },
+  {
+   "idCounty": 2470,
+   "name": "Santa Rita do Itueto"
+  },
+  {
+   "idCounty": 2471,
+   "name": "Santa Rita de Minas"
+  },
+  {
+   "idCounty": 2472,
+   "name": "Santa Rita de Jacutinga"
+  },
+  {
+   "idCounty": 2473,
+   "name": "Santa Rita de Ibitipoca"
+  },
+  {
+   "idCounty": 2474,
+   "name": "Santa Rita de Caldas"
+  },
+  {
+   "idCounty": 2475,
+   "name": "Santa Maria do Suaçuí"
+  },
+  {
+   "idCounty": 2476,
+   "name": "Santa Maria do Salto"
+  },
+  {
+   "idCounty": 2477,
+   "name": "Santa Maria de Itabira"
+  },
+  {
+   "idCounty": 2478,
+   "name": "Santa Margarida"
+  },
+  {
+   "idCounty": 2479,
+   "name": "Santa Luzia"
+  },
+  {
+   "idCounty": 2480,
+   "name": "Santa Juliana"
+  },
+  {
+   "idCounty": 2481,
+   "name": "Santa Helena de Minas"
+  },
+  {
+   "idCounty": 2482,
+   "name": "Santa Fé de Minas"
+  },
+  {
+   "idCounty": 2483,
+   "name": "Santa Efigênia de Minas"
+  },
+  {
+   "idCounty": 2484,
+   "name": "Santa Cruz do Escalvado"
+  },
+  {
+   "idCounty": 2485,
+   "name": "Camanducaia"
+  },
+  {
+   "idCounty": 2486,
+   "name": "Santa Cruz de Salinas"
+  },
+  {
+   "idCounty": 2487,
+   "name": "Santa Cruz de Minas"
+  },
+  {
+   "idCounty": 2488,
+   "name": "Santa Bárbara do Tugúrio"
+  },
+  {
+   "idCounty": 2489,
+   "name": "Santa Bárbara do Monte Verde"
+  },
+  {
+   "idCounty": 2490,
+   "name": "Santa Bárbara do Leste"
+  },
+  {
+   "idCounty": 2491,
+   "name": "Santa Bárbara"
+  },
+  {
+   "idCounty": 2492,
+   "name": "Salto da Divisa"
+  },
+  {
+   "idCounty": 2493,
+   "name": "Salinas"
+  },
+  {
+   "idCounty": 2494,
+   "name": "Sacramento"
+  },
+  {
+   "idCounty": 2495,
+   "name": "Sabinópolis"
+  },
+  {
+   "idCounty": 2496,
+   "name": "Sabará"
+  },
+  {
+   "idCounty": 2497,
+   "name": "Rubim"
+  },
+  {
+   "idCounty": 2498,
+   "name": "Camacho"
+  },
+  {
+   "idCounty": 2499,
+   "name": "Caldas"
+  },
+  {
+   "idCounty": 2500,
+   "name": "Cajuri"
+  },
+  {
+   "idCounty": 2501,
+   "name": "Caiana"
+  },
+  {
+   "idCounty": 2502,
+   "name": "Caeté"
+  },
+  {
+   "idCounty": 2503,
+   "name": "Caetanópolis"
+  },
+  {
+   "idCounty": 2504,
+   "name": "Cachoeira Dourada"
+  },
+  {
+   "idCounty": 2505,
+   "name": "Cachoeira de Pajeú"
+  },
+  {
+   "idCounty": 2506,
+   "name": "Cachoeira de Minas"
+  },
+  {
+   "idCounty": 2507,
+   "name": "Cachoeira da Prata"
+  },
+  {
+   "idCounty": 2508,
+   "name": "Cabo Verde"
+  },
+  {
+   "idCounty": 2509,
+   "name": "Cabeceira Grande"
+  },
+  {
+   "idCounty": 2510,
+   "name": "Buritizeiro"
+  },
+  {
+   "idCounty": 2511,
+   "name": "Buritis"
+  },
+  {
+   "idCounty": 2512,
+   "name": "Bugre"
+  },
+  {
+   "idCounty": 2513,
+   "name": "Buenópolis"
+  },
+  {
+   "idCounty": 2514,
+   "name": "Bueno Brandão"
+  },
+  {
+   "idCounty": 2515,
+   "name": "Brumadinho"
+  },
+  {
+   "idCounty": 2516,
+   "name": "Brazópolis"
+  },
+  {
+   "idCounty": 2517,
+   "name": "Braúnas"
+  },
+  {
+   "idCounty": 2518,
+   "name": "Brasília de Minas"
+  },
+  {
+   "idCounty": 2519,
+   "name": "Brasilândia de Minas"
+  },
+  {
+   "idCounty": 2520,
+   "name": "Brás Pires"
+  },
+  {
+   "idCounty": 2521,
+   "name": "Botumirim"
+  },
+  {
+   "idCounty": 2522,
+   "name": "Botelhos"
+  },
+  {
+   "idCounty": 2523,
+   "name": "Borda da Mata"
+  },
+  {
+   "idCounty": 2524,
+   "name": "Bonito de Minas"
+  },
+  {
+   "idCounty": 2525,
+   "name": "Bonfinópolis de Minas"
+  },
+  {
+   "idCounty": 2526,
+   "name": "Bonfim"
+  },
+  {
+   "idCounty": 2527,
+   "name": "Bom Sucesso"
+  },
+  {
+   "idCounty": 2528,
+   "name": "Bom Repouso"
+  },
+  {
+   "idCounty": 2529,
+   "name": "Bom Jesus do Galho"
+  },
+  {
+   "idCounty": 2530,
+   "name": "Bom Jesus do Amparo"
+  },
+  {
+   "idCounty": 2531,
+   "name": "Bom Jesus da Penha"
+  },
+  {
+   "idCounty": 2532,
+   "name": "Bom Jardim de Minas"
+  },
+  {
+   "idCounty": 2533,
+   "name": "Bom Despacho"
+  },
+  {
+   "idCounty": 2534,
+   "name": "Bocaiúva"
+  },
+  {
+   "idCounty": 2535,
+   "name": "Bocaina de Minas"
+  },
+  {
+   "idCounty": 2536,
+   "name": "Boa Esperança"
+  },
+  {
+   "idCounty": 2537,
+   "name": "Biquinhas"
+  },
+  {
+   "idCounty": 2538,
+   "name": "Bicas"
+  },
+  {
+   "idCounty": 2539,
+   "name": "Bias Fortes"
+  },
+  {
+   "idCounty": 2540,
+   "name": "Betim"
+  },
+  {
+   "idCounty": 2541,
+   "name": "Bertópolis"
+  },
+  {
+   "idCounty": 2542,
+   "name": "Berizal"
+  },
+  {
+   "idCounty": 2543,
+   "name": "Berilo"
+  },
+  {
+   "idCounty": 2544,
+   "name": "Belo Vale"
+  },
+  {
+   "idCounty": 2545,
+   "name": "Belo Oriente"
+  },
+  {
+   "idCounty": 2546,
+   "name": "Belo Horizonte"
+  },
+  {
+   "idCounty": 2547,
+   "name": "Belmiro Braga"
+  },
+  {
+   "idCounty": 2548,
+   "name": "Bela Vista de Minas"
+  },
+  {
+   "idCounty": 2549,
+   "name": "Barroso"
+  },
+  {
+   "idCounty": 2550,
+   "name": "Barra Longa"
+  },
+  {
+   "idCounty": 2551,
+   "name": "Barbacena"
+  },
+  {
+   "idCounty": 2552,
+   "name": "Barão de Monte Alto"
+  },
+  {
+   "idCounty": 2553,
+   "name": "Barão de Cocais"
+  },
+  {
+   "idCounty": 2554,
+   "name": "Bandeira do Sul"
+  },
+  {
+   "idCounty": 2555,
+   "name": "Bandeira"
+  },
+  {
+   "idCounty": 2556,
+   "name": "Bambuí"
+  },
+  {
+   "idCounty": 2557,
+   "name": "Baldim"
+  },
+  {
+   "idCounty": 2558,
+   "name": "Baependi"
+  },
+  {
+   "idCounty": 2559,
+   "name": "Augusto de Lima"
+  },
+  {
+   "idCounty": 2560,
+   "name": "Ataléia"
+  },
+  {
+   "idCounty": 2561,
+   "name": "Astolfo Dutra"
+  },
+  {
+   "idCounty": 2562,
+   "name": "Arinos"
+  },
+  {
+   "idCounty": 2563,
+   "name": "Aricanduva"
+  },
+  {
+   "idCounty": 2564,
+   "name": "Argirita"
+  },
+  {
+   "idCounty": 2565,
+   "name": "Areado"
+  },
+  {
+   "idCounty": 2566,
+   "name": "Arcos"
+  },
+  {
+   "idCounty": 2567,
+   "name": "Arceburgo"
+  },
+  {
+   "idCounty": 2568,
+   "name": "Araxá"
+  },
+  {
+   "idCounty": 2569,
+   "name": "Araújos"
+  },
+  {
+   "idCounty": 2570,
+   "name": "Arapuá"
+  },
+  {
+   "idCounty": 2571,
+   "name": "Araporã"
+  },
+  {
+   "idCounty": 2572,
+   "name": "Araponga"
+  },
+  {
+   "idCounty": 2573,
+   "name": "Arantina"
+  },
+  {
+   "idCounty": 2574,
+   "name": "Araguari"
+  },
+  {
+   "idCounty": 2575,
+   "name": "Araçuaí"
+  },
+  {
+   "idCounty": 2576,
+   "name": "Aracitaba"
+  },
+  {
+   "idCounty": 2577,
+   "name": "Araçaí"
+  },
+  {
+   "idCounty": 2578,
+   "name": "Antônio Prado de Minas"
+  },
+  {
+   "idCounty": 2579,
+   "name": "Antônio Dias"
+  },
+  {
+   "idCounty": 2580,
+   "name": "Antônio Carlos"
+  },
+  {
+   "idCounty": 2581,
+   "name": "Angelândia"
+  },
+  {
+   "idCounty": 2582,
+   "name": "Rubelita"
+  },
+  {
+   "idCounty": 2583,
+   "name": "Rosário da Limeira"
+  },
+  {
+   "idCounty": 2584,
+   "name": "Romaria"
+  },
+  {
+   "idCounty": 2585,
+   "name": "Rodeiro"
+  },
+  {
+   "idCounty": 2586,
+   "name": "Rochedo de Minas"
+  },
+  {
+   "idCounty": 2587,
+   "name": "Ritápolis"
+  },
+  {
+   "idCounty": 2588,
+   "name": "Rio Vermelho"
+  },
+  {
+   "idCounty": 2589,
+   "name": "Rio Preto"
+  },
+  {
+   "idCounty": 2590,
+   "name": "Rio Pomba"
+  },
+  {
+   "idCounty": 2591,
+   "name": "Rio Piracicaba"
+  },
+  {
+   "idCounty": 2592,
+   "name": "Rio Pardo de Minas"
+  },
+  {
+   "idCounty": 2593,
+   "name": "Rio Paranaíba"
+  },
+  {
+   "idCounty": 2594,
+   "name": "Wenceslau Braz"
+  },
+  {
+   "idCounty": 2595,
+   "name": "Volta Grande"
+  },
+  {
+   "idCounty": 2596,
+   "name": "Visconde do Rio Branco"
+  },
+  {
+   "idCounty": 2597,
+   "name": "Virgolândia"
+  },
+  {
+   "idCounty": 2598,
+   "name": "Virginópolis"
+  },
+  {
+   "idCounty": 2599,
+   "name": "Virgínia"
+  },
+  {
+   "idCounty": 2600,
+   "name": "Virgem da Lapa"
+  },
+  {
+   "idCounty": 2601,
+   "name": "Vieiras"
+  },
+  {
+   "idCounty": 2602,
+   "name": "Viçosa"
+  },
+  {
+   "idCounty": 2603,
+   "name": "Vespasiano"
+  },
+  {
+   "idCounty": 2604,
+   "name": "Vermelho Novo"
+  },
+  {
+   "idCounty": 2605,
+   "name": "Veríssimo"
+  },
+  {
+   "idCounty": 2606,
+   "name": "Veredinha"
+  },
+  {
+   "idCounty": 2607,
+   "name": "Verdelândia"
+  },
+  {
+   "idCounty": 2608,
+   "name": "Vazante"
+  },
+  {
+   "idCounty": 2609,
+   "name": "Varzelândia"
+  },
+  {
+   "idCounty": 2610,
+   "name": "Várzea da Palma"
+  },
+  {
+   "idCounty": 2611,
+   "name": "Varjão de Minas"
+  },
+  {
+   "idCounty": 2612,
+   "name": "Varginha"
+  },
+  {
+   "idCounty": 2613,
+   "name": "Vargem Grande do Rio Pardo"
+  },
+  {
+   "idCounty": 2614,
+   "name": "Vargem Bonita"
+  },
+  {
+   "idCounty": 2615,
+   "name": "Vargem Alegre"
+  },
+  {
+   "idCounty": 2616,
+   "name": "Urucuia"
+  },
+  {
+   "idCounty": 2617,
+   "name": "Urucânia"
+  },
+  {
+   "idCounty": 2618,
+   "name": "Uruana de Minas"
+  },
+  {
+   "idCounty": 2619,
+   "name": "União de Minas"
+  },
+  {
+   "idCounty": 2620,
+   "name": "Unaí"
+  },
+  {
+   "idCounty": 2621,
+   "name": "Umburatiba"
+  },
+  {
+   "idCounty": 2622,
+   "name": "Uberlândia"
+  },
+  {
+   "idCounty": 2623,
+   "name": "Uberaba"
+  },
+  {
+   "idCounty": 2624,
+   "name": "Ubaporanga"
+  },
+  {
+   "idCounty": 2625,
+   "name": "Ubaí"
+  },
+  {
+   "idCounty": 2626,
+   "name": "Ubá"
+  },
+  {
+   "idCounty": 2627,
+   "name": "Turvolândia"
+  },
+  {
+   "idCounty": 2628,
+   "name": "Turmalina"
+  },
+  {
+   "idCounty": 2629,
+   "name": "Tupaciguara"
+  },
+  {
+   "idCounty": 2630,
+   "name": "Tumiritinga"
+  },
+  {
+   "idCounty": 2631,
+   "name": "Três Pontas"
+  },
+  {
+   "idCounty": 2632,
+   "name": "Três Marias"
+  },
+  {
+   "idCounty": 2633,
+   "name": "Três Corações"
+  },
+  {
+   "idCounty": 2634,
+   "name": "Tombos"
+  },
+  {
+   "idCounty": 2635,
+   "name": "Toledo"
+  },
+  {
+   "idCounty": 2636,
+   "name": "Tocos do Moji"
+  },
+  {
+   "idCounty": 2637,
+   "name": "Tocantins"
+  },
+  {
+   "idCounty": 2638,
+   "name": "Tiros"
+  },
+  {
+   "idCounty": 2639,
+   "name": "Tiradentes"
+  },
+  {
+   "idCounty": 2640,
+   "name": "Timóteo"
+  },
+  {
+   "idCounty": 2641,
+   "name": "Teófilo Otoni"
+  },
+  {
+   "idCounty": 2642,
+   "name": "Teixeiras"
+  },
+  {
+   "idCounty": 2643,
+   "name": "Tarumirim"
+  },
+  {
+   "idCounty": 2644,
+   "name": "Taquaraçu de Minas"
+  },
+  {
+   "idCounty": 2645,
+   "name": "Tapiraí"
+  },
+  {
+   "idCounty": 2646,
+   "name": "Tapira"
+  },
+  {
+   "idCounty": 2647,
+   "name": "Taparuba"
+  },
+  {
+   "idCounty": 2648,
+   "name": "Taiobeiras"
+  },
+  {
+   "idCounty": 2649,
+   "name": "Tabuleiro"
+  },
+  {
+   "idCounty": 2650,
+   "name": "Soledade de Minas"
+  },
+  {
+   "idCounty": 2651,
+   "name": "Sobrália"
+  },
+  {
+   "idCounty": 2652,
+   "name": "Simonésia"
+  },
+  {
+   "idCounty": 2653,
+   "name": "Simão Pereira"
+  },
+  {
+   "idCounty": 2654,
+   "name": "Silvianópolis"
+  },
+  {
+   "idCounty": 2655,
+   "name": "Silveirânia"
+  },
+  {
+   "idCounty": 2656,
+   "name": "Setubinha"
+  },
+  {
+   "idCounty": 2657,
+   "name": "Sete Lagoas"
+  },
+  {
+   "idCounty": 2658,
+   "name": "Serro"
+  },
+  {
+   "idCounty": 2659,
+   "name": "Serranos"
+  },
+  {
+   "idCounty": 2660,
+   "name": "Serranópolis de Minas"
+  },
+  {
+   "idCounty": 2661,
+   "name": "Serrania"
+  },
+  {
+   "idCounty": 2662,
+   "name": "Serra dos Aimorés"
+  },
+  {
+   "idCounty": 2663,
+   "name": "Serra do Salitre"
+  },
+  {
+   "idCounty": 2665,
+   "name": "Serra Azul de Minas"
+  },
+  {
+   "idCounty": 2666,
+   "name": "Seritinga"
+  },
+  {
+   "idCounty": 2667,
+   "name": "Sericita"
+  },
+  {
+   "idCounty": 2668,
+   "name": "Senhora dos Remédios"
+  },
+  {
+   "idCounty": 2669,
+   "name": "Senhora do Porto"
+  },
+  {
+   "idCounty": 2670,
+   "name": "Senhora de Oliveira"
+  },
+  {
+   "idCounty": 2671,
+   "name": "Senador Modestino Gonçalves"
+  },
+  {
+   "idCounty": 2672,
+   "name": "Senador José Bento"
+  },
+  {
+   "idCounty": 2673,
+   "name": "Senador Firmino"
+  },
+  {
+   "idCounty": 2674,
+   "name": "Senador Cortes"
+  },
+  {
+   "idCounty": 2675,
+   "name": "Senador Amaral"
+  },
+  {
+   "idCounty": 2676,
+   "name": "Sem-Peixe"
+  },
+  {
+   "idCounty": 2677,
+   "name": "Sardoá"
+  },
+  {
+   "idCounty": 2678,
+   "name": "Sarzedo"
+  },
+  {
+   "idCounty": 2679,
+   "name": "Sapucaí-Mirim"
+  },
+  {
+   "idCounty": 2680,
+   "name": "São Vicente de Minas"
+  },
+  {
+   "idCounty": 2681,
+   "name": "São Tomé das Letras"
+  },
+  {
+   "idCounty": 2682,
+   "name": "São Tomás de Aquino"
+  },
+  {
+   "idCounty": 2683,
+   "name": "São Tiago"
+  },
+  {
+   "idCounty": 2684,
+   "name": "São Sebastião do Rio Verde"
+  },
+  {
+   "idCounty": 2685,
+   "name": "São Sebastião do Rio Preto"
+  },
+  {
+   "idCounty": 2686,
+   "name": "São Sebastião do Paraíso"
+  },
+  {
+   "idCounty": 2687,
+   "name": "São Sebastião do Oeste"
+  },
+  {
+   "idCounty": 2688,
+   "name": "São Sebastião do Maranhão"
+  },
+  {
+   "idCounty": 2689,
+   "name": "São Sebastião do Anta"
+  },
+  {
+   "idCounty": 2690,
+   "name": "São Sebastião da Vargem Alegre"
+  },
+  {
+   "idCounty": 2691,
+   "name": "São Sebastião da Bela Vista"
+  },
+  {
+   "idCounty": 2692,
+   "name": "São Roque de Minas"
+  },
+  {
+   "idCounty": 2693,
+   "name": "São Romão"
+  },
+  {
+   "idCounty": 2694,
+   "name": "São Pedro dos Ferros"
+  },
+  {
+   "idCounty": 2695,
+   "name": "São Pedro do Suaçuí"
+  },
+  {
+   "idCounty": 2696,
+   "name": "São Pedro da União"
+  },
+  {
+   "idCounty": 2697,
+   "name": "São Miguel do Anta"
+  },
+  {
+   "idCounty": 2698,
+   "name": "São Lourenço"
+  },
+  {
+   "idCounty": 2699,
+   "name": "São José do Mantimento"
+  },
+  {
+   "idCounty": 2700,
+   "name": "São José do Jacuri"
+  },
+  {
+   "idCounty": 2701,
+   "name": "São José do Goiabal"
+  },
+  {
+   "idCounty": 2702,
+   "name": "São José do Divino"
+  },
+  {
+   "idCounty": 2703,
+   "name": "São José do Alegre"
+  },
+  {
+   "idCounty": 2704,
+   "name": "São José da Varginha"
+  },
+  {
+   "idCounty": 2705,
+   "name": "São José da Safira"
+  },
+  {
+   "idCounty": 2706,
+   "name": "São José da Lapa"
+  },
+  {
+   "idCounty": 2707,
+   "name": "São José da Barra"
+  },
+  {
+   "idCounty": 2708,
+   "name": "São Joaquim de Bicas"
+  },
+  {
+   "idCounty": 2709,
+   "name": "São João Nepomuceno"
+  },
+  {
+   "idCounty": 2710,
+   "name": "São João Evangelista"
+  },
+  {
+   "idCounty": 2711,
+   "name": "São João do Paraíso"
+  },
+  {
+   "idCounty": 2712,
+   "name": "São João do Pacuí"
+  },
+  {
+   "idCounty": 2713,
+   "name": "São João do Oriente"
+  },
+  {
+   "idCounty": 2714,
+   "name": "São João do Manteninha"
+  },
+  {
+   "idCounty": 2715,
+   "name": "São João do Manhuaçu"
+  },
+  {
+   "idCounty": 2716,
+   "name": "São João del Rei"
+  },
+  {
+   "idCounty": 2717,
+   "name": "São João das Missões"
+  },
+  {
+   "idCounty": 2718,
+   "name": "São João da Ponte"
+  },
+  {
+   "idCounty": 2719,
+   "name": "São João da Mata"
+  },
+  {
+   "idCounty": 2720,
+   "name": "São João da Lagoa"
+  },
+  {
+   "idCounty": 2721,
+   "name": "São João Batista do Glória"
+  },
+  {
+   "idCounty": 2722,
+   "name": "São Gotardo"
+  },
+  {
+   "idCounty": 2723,
+   "name": "São Gonçalo do Sapucaí"
+  },
+  {
+   "idCounty": 2724,
+   "name": "São Gonçalo do Rio Preto"
+  },
+  {
+   "idCounty": 2725,
+   "name": "Abadia dos Dourados"
+  },
+  {
+   "idCounty": 2726,
+   "name": "Abaeté"
+  },
+  {
+   "idCounty": 2727,
+   "name": "Abre Campo"
+  },
+  {
+   "idCounty": 2728,
+   "name": "Acaiaca"
+  },
+  {
+   "idCounty": 2729,
+   "name": "Açucena"
+  },
+  {
+   "idCounty": 2730,
+   "name": "Água Boa"
+  },
+  {
+   "idCounty": 2731,
+   "name": "Água Comprida"
+  },
+  {
+   "idCounty": 2732,
+   "name": "Aguanil"
+  },
+  {
+   "idCounty": 2733,
+   "name": "Águas Formosas"
+  },
+  {
+   "idCounty": 2734,
+   "name": "Águas Vermelhas"
+  },
+  {
+   "idCounty": 2735,
+   "name": "Aimorés"
+  },
+  {
+   "idCounty": 2736,
+   "name": "Aiuruoca"
+  },
+  {
+   "idCounty": 2737,
+   "name": "Alagoa"
+  },
+  {
+   "idCounty": 2738,
+   "name": "Albertina"
+  },
+  {
+   "idCounty": 2739,
+   "name": "Além Paraíba"
+  },
+  {
+   "idCounty": 2740,
+   "name": "Alfenas"
+  },
+  {
+   "idCounty": 2741,
+   "name": "Alfredo Vasconcelos"
+  },
+  {
+   "idCounty": 2742,
+   "name": "Almenara"
+  },
+  {
+   "idCounty": 2743,
+   "name": "Alpercata"
+  },
+  {
+   "idCounty": 2744,
+   "name": "Alpinópolis"
+  },
+  {
+   "idCounty": 2745,
+   "name": "Alterosa"
+  },
+  {
+   "idCounty": 2746,
+   "name": "Alto Caparaó"
+  },
+  {
+   "idCounty": 2747,
+   "name": "Alto Jequitibá"
+  },
+  {
+   "idCounty": 2748,
+   "name": "Alto Rio Doce"
+  },
+  {
+   "idCounty": 2749,
+   "name": "Alvarenga"
+  },
+  {
+   "idCounty": 2750,
+   "name": "Alvinópolis"
+  },
+  {
+   "idCounty": 2751,
+   "name": "Alvorada de Minas"
+  },
+  {
+   "idCounty": 2752,
+   "name": "Amparo do Serra"
+  },
+  {
+   "idCounty": 2753,
+   "name": "Andradas"
+  },
+  {
+   "idCounty": 2754,
+   "name": "Andrelândia"
+  },
+  {
+   "idCounty": 2755,
+   "name": "Rio Novo"
+  },
+  {
+   "idCounty": 2756,
+   "name": "Rio Manso"
+  },
+  {
+   "idCounty": 2757,
+   "name": "Rio Espera"
+  },
+  {
+   "idCounty": 2758,
+   "name": "Rio Doce"
+  },
+  {
+   "idCounty": 2759,
+   "name": "Rio do Prado"
+  },
+  {
+   "idCounty": 2760,
+   "name": "Rio Casca"
+  },
+  {
+   "idCounty": 2761,
+   "name": "Rio Acima"
+  },
+  {
+   "idCounty": 2762,
+   "name": "Ribeirão Vermelho"
+  },
+  {
+   "idCounty": 2763,
+   "name": "Ribeirão das Neves"
+  },
+  {
+   "idCounty": 2764,
+   "name": "Riacho dos Machados"
+  },
+  {
+   "idCounty": 2765,
+   "name": "Riachinho"
+  },
+  {
+   "idCounty": 2766,
+   "name": "Ressaquinha"
+  },
+  {
+   "idCounty": 2767,
+   "name": "Resplendor"
+  },
+  {
+   "idCounty": 2768,
+   "name": "Resende Costa"
+  },
+  {
+   "idCounty": 2769,
+   "name": "Reduto"
+  },
+  {
+   "idCounty": 2770,
+   "name": "Recreio"
+  },
+  {
+   "idCounty": 2771,
+   "name": "Raul Soares"
+  },
+  {
+   "idCounty": 2772,
+   "name": "Raposos"
+  },
+  {
+   "idCounty": 2773,
+   "name": "Queluzito"
+  },
+  {
+   "idCounty": 2774,
+   "name": "Quartel Geral"
+  },
+  {
+   "idCounty": 2775,
+   "name": "Prudente de Morais"
+  },
+  {
+   "idCounty": 2776,
+   "name": "Presidente Olegário"
+  },
+  {
+   "idCounty": 2777,
+   "name": "Presidente Kubitschek"
+  },
+  {
+   "idCounty": 2778,
+   "name": "Presidente Juscelino"
+  },
+  {
+   "idCounty": 2779,
+   "name": "Presidente Bernardes"
+  },
+  {
+   "idCounty": 2780,
+   "name": "Pratinha"
+  },
+  {
+   "idCounty": 2781,
+   "name": "Pratápolis"
+  },
+  {
+   "idCounty": 2782,
+   "name": "Prata"
+  },
+  {
+   "idCounty": 2783,
+   "name": "Prados"
+  },
+  {
+   "idCounty": 2784,
+   "name": "Pouso Alto"
+  },
+  {
+   "idCounty": 2785,
+   "name": "Pouso Alegre"
+  },
+  {
+   "idCounty": 2786,
+   "name": "Poté"
+  },
+  {
+   "idCounty": 2787,
+   "name": "Porto Firme"
+  },
+  {
+   "idCounty": 2788,
+   "name": "Porteirinha"
+  },
+  {
+   "idCounty": 2789,
+   "name": "Ponto dos Volantes"
+  },
+  {
+   "idCounty": 2790,
+   "name": "Ponto Chique"
+  },
+  {
+   "idCounty": 2791,
+   "name": "Ponte Nova"
+  },
+  {
+   "idCounty": 2792,
+   "name": "Pompéu"
+  },
+  {
+   "idCounty": 2793,
+   "name": "Pocrane"
+  },
+  {
+   "idCounty": 2794,
+   "name": "Poços de Caldas"
+  },
+  {
+   "idCounty": 2795,
+   "name": "Poço Fundo"
+  },
+  {
+   "idCounty": 2796,
+   "name": "Planura"
+  },
+  {
+   "idCounty": 2797,
+   "name": "Piumhi"
+  },
+  {
+   "idCounty": 2798,
+   "name": "Pitangui"
+  },
+  {
+   "idCounty": 2799,
+   "name": "Piraúba"
+  },
+  {
+   "idCounty": 2800,
+   "name": "Pirapora"
+  },
+  {
+   "idCounty": 2801,
+   "name": "Pirapetinga"
+  },
+  {
+   "idCounty": 2802,
+   "name": "Piranguinho"
+  },
+  {
+   "idCounty": 2803,
+   "name": "Piranguçu"
+  },
+  {
+   "idCounty": 2804,
+   "name": "Piranga"
+  },
+  {
+   "idCounty": 2805,
+   "name": "Pirajuba"
+  },
+  {
+   "idCounty": 2806,
+   "name": "Piracema"
+  },
+  {
+   "idCounty": 2807,
+   "name": "Pintópolis"
+  },
+  {
+   "idCounty": 2808,
+   "name": "Pingo-d'Água"
+  },
+  {
+   "idCounty": 2809,
+   "name": "Pimenta"
+  },
+  {
+   "idCounty": 2810,
+   "name": "Piedade dos Gerais"
+  },
+  {
+   "idCounty": 2811,
+   "name": "Piedade do Rio Grande"
+  },
+  {
+   "idCounty": 2812,
+   "name": "Piedade de Ponte Nova"
+  },
+  {
+   "idCounty": 2813,
+   "name": "Piedade de Caratinga"
+  },
+  {
+   "idCounty": 2814,
+   "name": "Piau"
+  },
+  {
+   "idCounty": 2815,
+   "name": "Pescador"
+  },
+  {
+   "idCounty": 2816,
+   "name": "Periquito"
+  },
+  {
+   "idCounty": 2817,
+   "name": "Perdões"
+  },
+  {
+   "idCounty": 2818,
+   "name": "Perdizes"
+  },
+  {
+   "idCounty": 2819,
+   "name": "Perdigão"
+  },
+  {
+   "idCounty": 2820,
+   "name": "Pequi"
+  },
+  {
+   "idCounty": 2821,
+   "name": "Pequeri"
+  },
+  {
+   "idCounty": 2822,
+   "name": "Pedro Teixeira"
+  },
+  {
+   "idCounty": 2823,
+   "name": "Pedro Leopoldo"
+  },
+  {
+   "idCounty": 2824,
+   "name": "Pedrinópolis"
+  },
+  {
+   "idCounty": 2825,
+   "name": "Pedras de Maria da Cruz"
+  },
+  {
+   "idCounty": 2826,
+   "name": "Pedralva"
+  },
+  {
+   "idCounty": 2827,
+   "name": "Pedra Dourada"
+  },
+  {
+   "idCounty": 2828,
+   "name": "Pedra do Indaiá"
+  },
+  {
+   "idCounty": 2829,
+   "name": "Pedra do Anta"
+  },
+  {
+   "idCounty": 2830,
+   "name": "Pedra Bonita"
+  },
+  {
+   "idCounty": 2831,
+   "name": "Pedra Azul"
+  },
+  {
+   "idCounty": 2832,
+   "name": "Peçanha"
+  },
+  {
+   "idCounty": 2833,
+   "name": "Pavão"
+  },
+  {
+   "idCounty": 2834,
+   "name": "Paulistas"
+  },
+  {
+   "idCounty": 2835,
+   "name": "Paula Cândido"
+  },
+  {
+   "idCounty": 2836,
+   "name": "Patrocínio do Muriaé"
+  },
+  {
+   "idCounty": 2837,
+   "name": "Patrocínio"
+  },
+  {
+   "idCounty": 2838,
+   "name": "Patos de Minas"
+  },
+  {
+   "idCounty": 2839,
+   "name": "Patis"
+  },
+  {
+   "idCounty": 2840,
+   "name": "Passos"
+  },
+  {
+   "idCounty": 2841,
+   "name": "Passabém"
+  },
+  {
+   "idCounty": 2842,
+   "name": "Passa Vinte"
+  },
+  {
+   "idCounty": 2843,
+   "name": "Passa Tempo"
+  },
+  {
+   "idCounty": 2844,
+   "name": "Passa Quatro"
+  },
+  {
+   "idCounty": 2845,
+   "name": "Paraopeba"
+  },
+  {
+   "idCounty": 2846,
+   "name": "Paraisópolis"
+  },
+  {
+   "idCounty": 2847,
+   "name": "Paraguaçu"
+  },
+  {
+   "idCounty": 2848,
+   "name": "Paracatu"
+  },
+  {
+   "idCounty": 2849,
+   "name": "Pará de Minas"
+  },
+  {
+   "idCounty": 2850,
+   "name": "Papagaios"
+  },
+  {
+   "idCounty": 2851,
+   "name": "Palmópolis"
+  },
+  {
+   "idCounty": 2852,
+   "name": "Palma"
+  },
+  {
+   "idCounty": 2853,
+   "name": "Paiva"
+  },
+  {
+   "idCounty": 2854,
+   "name": "Pains"
+  },
+  {
+   "idCounty": 2855,
+   "name": "Paineiras"
+  },
+  {
+   "idCounty": 2856,
+   "name": "Pai Pedro"
+  },
+  {
+   "idCounty": 2857,
+   "name": "Padre Paraíso"
+  },
+  {
+   "idCounty": 2858,
+   "name": "Padre Carvalho"
+  },
+  {
+   "idCounty": 2859,
+   "name": "Ouro Verde de Minas"
+  },
+  {
+   "idCounty": 2860,
+   "name": "Ouro Preto"
+  },
+  {
+   "idCounty": 2861,
+   "name": "Ouro Fino"
+  },
+  {
+   "idCounty": 2862,
+   "name": "Ouro Branco"
+  },
+  {
+   "idCounty": 2863,
+   "name": "Orizânia"
+  },
+  {
+   "idCounty": 2864,
+   "name": "Oratórios"
+  },
+  {
+   "idCounty": 2865,
+   "name": "Onça de Pitangui"
+  },
+  {
+   "idCounty": 2866,
+   "name": "Oliveira Fortes"
+  },
+  {
+   "idCounty": 2867,
+   "name": "Oliveira"
+  },
+  {
+   "idCounty": 2868,
+   "name": "Olímpio Noronha"
+  },
+  {
+   "idCounty": 2869,
+   "name": "Olhos-d'Água"
+  },
+  {
+   "idCounty": 2870,
+   "name": "Olaria"
+  },
+  {
+   "idCounty": 2871,
+   "name": "Novorizonte"
+  },
+  {
+   "idCounty": 2872,
+   "name": "Novo Oriente de Minas"
+  },
+  {
+   "idCounty": 2873,
+   "name": "Novo Cruzeiro"
+  },
+  {
+   "idCounty": 2874,
+   "name": "Nova União"
+  },
+  {
+   "idCounty": 2875,
+   "name": "Nova Serrana"
+  },
+  {
+   "idCounty": 2876,
+   "name": "Nova Resende"
+  },
+  {
+   "idCounty": 2877,
+   "name": "Nova Porteirinha"
+  },
+  {
+   "idCounty": 2878,
+   "name": "Nova Ponte"
+  },
+  {
+   "idCounty": 2879,
+   "name": "Nova Módica"
+  },
+  {
+   "idCounty": 2880,
+   "name": "Nova Lima"
+  },
+  {
+   "idCounty": 2881,
+   "name": "Nova Era"
+  },
+  {
+   "idCounty": 2882,
+   "name": "Nova Belém"
+  },
+  {
+   "idCounty": 2883,
+   "name": "Ninheira"
+  },
+  {
+   "idCounty": 2884,
+   "name": "Nepomuceno"
+  },
+  {
+   "idCounty": 2885,
+   "name": "Nazareno"
+  },
+  {
+   "idCounty": 2886,
+   "name": "Natércia"
+  },
+  {
+   "idCounty": 2887,
+   "name": "Natalândia"
+  },
+  {
+   "idCounty": 2888,
+   "name": "Naque"
+  },
+  {
+   "idCounty": 2889,
+   "name": "Nanuque"
+  },
+  {
+   "idCounty": 2890,
+   "name": "Nacip Raydan"
+  },
+  {
+   "idCounty": 2891,
+   "name": "Muzambinho"
+  },
+  {
+   "idCounty": 2892,
+   "name": "Mutum"
+  },
+  {
+   "idCounty": 2893,
+   "name": "Muriaé"
+  },
+  {
+   "idCounty": 2894,
+   "name": "Munhoz"
+  }
+ ]
+}

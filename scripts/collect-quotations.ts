@@ -22,8 +22,13 @@ const cities = args.get("cities");
 const counties = args.get("counties");
 const max = args.get("max");
 
+const explicit = typeof counties === "string" ? counties : typeof cities === "string" ? cities : undefined;
+const budgetMin = args.get("budget-min");
+
+// Sem --counties/--cities: Minas inteira (varredura estadual). --budget-min=N amplia o tempo (backfill).
 const result = await collectOpenQuotations({
-  counties: selectCounties(typeof counties === "string" ? counties : typeof cities === "string" ? cities : undefined),
+  counties: explicit ? selectCounties(explicit) : undefined,
+  timeBudgetMs: typeof budgetMin === "string" ? Number(budgetMin) * 60_000 : undefined,
   maxRecords: typeof max === "string" ? Number(max) : undefined,
   dryRun: args.get("dry-run") === true
 });

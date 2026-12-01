@@ -5,6 +5,8 @@ import {
   countFavoriteSchools,
   listSchools,
   listSchoolCities,
+  summarizeSchools,
+  SCHOOLS_PAGE_SIZE,
   type SchoolWithCounts,
 } from "@/lib/data/schools";
 import { getCurrentUserId } from "@/lib/session";
@@ -27,14 +29,18 @@ export default async function EscolasPage({ searchParams }: PageProps) {
   const city = str(params?.city);
   const query = str(params?.query);
   const showFavorites = str(params?.view) === "favoritas";
+  const requestedPage = Number.parseInt(str(params?.page) ?? "1", 10);
+  const page = Number.isFinite(requestedPage) && requestedPage > 0 ? requestedPage : 1;
 
   const userId = await getCurrentUserId();
 
-  const [allSchools, cities, favoritesCount] = await Promise.all([
-    listSchools({ city, query, userId, favoritesOnly: showFavorites }),
+  const [allSchools, summary, cities, favoritesCount] = await Promise.all([
+    listSchools({ city, query, userId, favoritesOnly: showFavorites, page, pageSize: SCHOOLS_PAGE_SIZE }),
+    summarizeSchools({ city, query, userId, favoritesOnly: showFavorites }),
     listSchoolCities(),
     countFavoriteSchools(userId),
   ]);
+  const totalPages = Math.max(1, Math.ceil(summary.totalSchools / SCHOOLS_PAGE_SIZE));
 
   // Group schools by city
   const byCity = new Map<string, SchoolWithCounts[]>();
@@ -49,8 +55,8 @@ export default async function EscolasPage({ searchParams }: PageProps) {
     a.localeCompare(b, "pt-BR")
   );
 
-  const totalOpen = allSchools.reduce((s, x) => s + x.openQuotations, 0);
-  const totalSchools = allSchools.length;
+  const totalOpen = summary.totalOpen;
+  const totalSchools = summary.totalSchools;
 
   const allHref = buildHref({ city, query });
   const favoritesHref = buildHref({ city, query, view: "favoritas" });
@@ -109,7 +115,7 @@ export default async function EscolasPage({ searchParams }: PageProps) {
                 Escolas.
               </h1>
               <p className="mt-3 max-w-xl text-base text-[var(--color-fg-muted)]">
-                Veja as escolas da região que cobrimos, suas cotações em aberto e
+                Veja as escolas de todo o estado de Minas Gerais, suas cotações em aberto e
                 o histórico completo de compras.
               </p>
             </div>
@@ -178,18 +184,19 @@ export default async function EscolasPage({ searchParams }: PageProps) {
             </label>
             <label>
               <span className="field-label">Cidade</span>
-              <select
+              <input
                 className="field mt-1"
                 defaultValue={city ?? ""}
+                list="escolas-cidades"
                 name="city"
-              >
-                <option value="">Todas</option>
+                placeholder="Qualquer cidade de MG"
+                autoComplete="off"
+              />
+              <datalist id="escolas-cidades">
                 {cities.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
+                  <option key={c} value={c} />
                 ))}
-              </select>
+              </datalist>
             </label>
             <button className="action-primary self-end" type="submit">
               Buscar
@@ -243,6 +250,36 @@ export default async function EscolasPage({ searchParams }: PageProps) {
               </div>
             );
           })
+        )}
+        {totalPages > 1 && (
+          <nav
+            aria-label="Paginação"
+            className="mt-6 flex items-center justify-between gap-3"
+          >
+            {page > 1 ? (
+              <Link
+                className="action-secondary text-sm"
+                href={buildHref({ city, query, view: showFavorites ? "favoritas" : undefined, page: page - 1 })}
+              >
+                ← Anterior
+              </Link>
+            ) : (
+              <span />
+            )}
+            <span className="text-sm font-semibold tabular-nums text-[var(--color-fg-muted)]">
+              Página {Math.min(page, totalPages)} de {totalPages}
+            </span>
+            {page < totalPages ? (
+              <Link
+                className="action-secondary text-sm"
+                href={buildHref({ city, query, view: showFavorites ? "favoritas" : undefined, page: page + 1 })}
+              >
+                Próxima →
+              </Link>
+            ) : (
+              <span />
+            )}
+          </nav>
         )}
       </section>
     </main>
@@ -316,11 +353,12 @@ function SchoolCard({ school }: { school: SchoolWithCounts }) {
   );
 }
 
-function buildHref(params: { city?: string; query?: string; view?: string }) {
+function buildHref(params: { city?: string; query?: string; view?: string; page?: number }) {
   const search = new URLSearchParams();
   if (params.query) search.set("query", params.query);
   if (params.city) search.set("city", params.city);
   if (params.view) search.set("view", params.view);
+  if (params.page && params.page > 1) search.set("page", String(params.page));
   const qs = search.toString();
   return qs ? `/escolas?${qs}` : "/escolas";
 }

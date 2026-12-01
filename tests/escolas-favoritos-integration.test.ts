@@ -24,6 +24,13 @@ const BELO_HORIZONTE = 1002; // in RMBH scope
 const OUTSIDE_SCOPE = 1003; // not in RMBH scope
 
 describe("escolas favoritos integration", () => {
+  const originalScope = process.env.SCOPE_REGION;
+  beforeAll(() => { process.env.SCOPE_REGION = "rmbh"; });
+  afterAll(() => {
+    if (originalScope === undefined) delete process.env.SCOPE_REGION;
+    else process.env.SCOPE_REGION = originalScope;
+  });
+
   let pool: Pool;
   let userA: number;
   let userB: number;
