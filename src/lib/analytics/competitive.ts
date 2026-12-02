@@ -435,7 +435,14 @@ export function createCompetitiveAnalytics(database: AnalyticsDatabase) {
     async getWinnerDiscount(): Promise<WinnerDiscount> {
       // Uma varredura so: o total geral e cada grupo saem do mesmo "pairs"
       // (antes eram duas consultas identicas de ~120 ms cada).
-      const result = await database.execute<WinnerDiscountGroupRow & { below_ref_count: number; is_total: number }>(sql`
+      // enable_nestloop=off (so nesta transacao): o planner estima 1 linha no join de
+      // 3 colunas (real: ~17 mil) e escolhe nested loop com ~26 mil buscas por indice
+      // em quotation_items/items. Com o cache do Postgres quente sao ~120 ms, mas com
+      // o Neon recem-acordado cada busca e uma leitura de rede: a primeira visita levou
+      // ~30 s. Com hash join sao leituras sequenciais.
+      const result = await database.transaction(async (tx) => {
+        await tx.execute(sql`set local enable_nestloop = off`);
+        return tx.execute<WinnerDiscountGroupRow & { below_ref_count: number; is_total: number }>(sql`
         with pairs as (${winnerDiscountPairsSql()})
         select
           expense_group,
@@ -449,6 +456,7 @@ export function createCompetitiveAnalytics(database: AnalyticsDatabase) {
         group by grouping sets ((), (expense_group))
         order by is_total desc, sanitized_pairs desc, pairs desc, expense_group asc
       `);
+      });
       const totalRow = result.rows.find((row) => Number(row.is_total) === 1);
       const groupRows = result.rows.filter((row) => Number(row.is_total) !== 1);
       return normalizeWinnerDiscount(totalRow, groupRows);
