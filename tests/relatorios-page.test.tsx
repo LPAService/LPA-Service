@@ -248,8 +248,13 @@ const { mockSnapshot, mockLossSnapshot } = vi.hoisted(() => {
   };
 });
 
+vi.mock("next/cache", () => ({
+  unstable_cache: <T extends (...args: never[]) => unknown>(fn: T) => fn
+}));
+
 vi.mock("@/lib/data/source", () => ({
   quotationSource: {
+    countQuotations: vi.fn().mockResolvedValue({ open: 274, total: 18046 }),
     listOpportunities: vi.fn().mockResolvedValue({
       total: 274,
       totalAvailable: 18046,

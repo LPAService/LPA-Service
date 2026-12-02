@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { quotationSource } from "@/lib/data/source";
-import { competitiveAnalytics, proposalLossAnalytics } from "@/lib/data/analytics";
+import { proposalLossAnalytics } from "@/lib/data/analytics";
+import { cachedCompetitiveAnalytics as competitiveAnalytics } from "@/lib/data/competitive-cache";
 import type {
   LossReason,
   WinnerPlaybookEntry,
@@ -90,8 +91,7 @@ export default async function RelatoriosPage() {
 
   try {
     const [
-      openRes,
-      allRes,
+      countsRes,
       summaryRes,
       reasons,
       playbook,
@@ -104,8 +104,7 @@ export default async function RelatoriosPage() {
       lossWinners,
       bidsReportRes
     ] = await Promise.allSettled([
-      quotationSource.listOpportunities({ situation: "open" }, { page: 1, pageSize: 1 }),
-      quotationSource.listOpportunities({ situation: "all" }, { page: 1, pageSize: 1 }),
+      quotationSource.countQuotations(),
       competitiveAnalytics.getSummary(),
       competitiveAnalytics.getLossReasons(),
       competitiveAnalytics.getWinnerPlaybook(10),
@@ -119,8 +118,10 @@ export default async function RelatoriosPage() {
       getBidsReportData()
     ]);
 
-    if (openRes.status === "fulfilled") liveOpenCount = openRes.value.total;
-    if (allRes.status === "fulfilled") liveTotalCount = allRes.value.total;
+    if (countsRes.status === "fulfilled") {
+      liveOpenCount = countsRes.value.open;
+      liveTotalCount = countsRes.value.total;
+    }
     if (summaryRes.status === "fulfilled") summary = summaryRes.value;
 
     if (reasons.status === "fulfilled") lossReasons = reasons.value ?? [];

@@ -3,7 +3,7 @@ import {
   createPostgresOpportunitySource,
   sanitizePageParam
 } from "@/lib/data/postgres-source";
-import { createPostgresQuotationSource } from "@/lib/data/quotation-source";
+import { createPostgresQuotationSource, type QuotationSource } from "@/lib/data/quotation-source";
 import { normalize } from "@/lib/text/normalize";
 import type { NormalizedOpportunity } from "@/lib/contracts/opportunity";
 
@@ -58,5 +58,5 @@ export { normalize };
 
 export const opportunitySource: OpportunitySource =
   createPostgresOpportunitySource(db);
-export const quotationSource: OpportunitySource =
+export const quotationSource: QuotationSource =
   createPostgresQuotationSource(db);

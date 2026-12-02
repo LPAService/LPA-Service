@@ -70,6 +70,21 @@ describe("CompetitiveAnalytics", () => {
     });
   });
 
+  it("mapa de concorrência acha o fornecedor líder por escola (escolas com 5+ compras)", async () => {
+    const analytics = createCompetitiveAnalytics(database);
+    const map = await analytics.getIncumbencyMap(10);
+
+    expect(map).toHaveLength(5);
+    expect(map.find((row) => row.idSchool === 101)).toMatchObject({
+      school: "Escola 101",
+      city: "Ibirité",
+      leaderSupplier: "Fornecedor 0",
+      leaderOrders: 6,
+      totalOrders: 8,
+      leaderSharePct: 75
+    });
+  });
+
   it("calcula desconto vencedor no subconjunto sanitizado e preserva estatística bruta", async () => {
     const analytics = createCompetitiveAnalytics(database);
     const discount = await analytics.getWinnerDiscount();

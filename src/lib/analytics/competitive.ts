@@ -164,6 +164,7 @@ type WinnerDiscountGroupRow = {
 const rmbhCountyIds = rmbhCounties.counties.map((county) => county.idCounty);
 const rmbhCityNamesForQuery = rmbhCounties.counties.map((county) => county.name);
 const cityExpression = sql`coalesce(nullif(${opportunities.city}, ''), nullif(${schools.city}, ''))`;
+const schoolNameExpression = sql`coalesce(nullif(${opportunities.school}, ''), nullif(${schools.name}, ''))`;
 
 export function createCompetitiveAnalytics(database: AnalyticsDatabase) {
   return {
@@ -190,7 +191,19 @@ export function createCompetitiveAnalytics(database: AnalyticsDatabase) {
 
     async getLossReasons(): Promise<LossReason[]> {
       const result = await database.execute<LossReasonRow>(sql`
-        with matched as (
+        with first_purchase as (
+          -- primeira compra de cada (escola, grupo, fornecedor). Substitui o
+          -- "exists (... purchase_date < ...)" correlacionado, que rodava uma
+          -- busca por linha (~9,5 mil) e levava ~800 ms com a base de Minas.
+          select
+            ${opportunities.idSchool} as id_school,
+            ${opportunities.expenseGroup} as expense_group,
+            ${opportunities.supplierDocument} as supplier_document,
+            min(${opportunities.purchaseDate}) as first_purchase_date
+          from ${opportunities}
+          group by ${opportunities.idSchool}, ${opportunities.expenseGroup}, ${opportunities.supplierDocument}
+        ),
+        matched as (
           select
             ${quotations.id} as quotation_id,
             ${opportunities.idSchool} as id_school,
@@ -198,6 +211,7 @@ export function createCompetitiveAnalytics(database: AnalyticsDatabase) {
             ${quotations.deliveryDate} as quotation_delivery_date,
             ${opportunities.proposalDate} as proposal_date,
             ${opportunities.purchaseDate} as purchase_date,
+            first_purchase.first_purchase_date as first_purchase_date,
             ${opportunities.expenseGroup} as expense_group,
             ${opportunities.supplierName} as supplier_name,
             ${opportunities.supplierDocument} as supplier_document,
@@ -214,6 +228,10 @@ export function createCompetitiveAnalytics(database: AnalyticsDatabase) {
            and ${opportunities.idSchool} = ${quotations.idSchool}
            and ${opportunities.idBudget} = ${quotations.idBudget}
           left join ${schools} on ${schools.idSchool} = ${opportunities.idSchool}
+          left join first_purchase
+            on first_purchase.id_school = ${opportunities.idSchool}
+           and first_purchase.expense_group = ${opportunities.expenseGroup}
+           and first_purchase.supplier_document = ${opportunities.supplierDocument}
           where ${quotationScopeWhere()}
             and ${opportunityScopeWhere()}
         ),
@@ -227,14 +245,7 @@ export function createCompetitiveAnalytics(database: AnalyticsDatabase) {
               ) then 'prazo_inviavel'
               when expense_group = 'Gêneros Alimentícios'
                 and supplier_name ~* 'cooperativ|associa|agricultur|familiar' then 'reserva_pnae'
-              when exists (
-                select 1
-                from ${opportunities} previous
-                where previous.id_school = matched.id_school
-                  and previous.expense_group = matched.expense_group
-                  and previous.supplier_document = matched.supplier_document
-                  and previous.purchase_date < matched.purchase_date
-              ) then 'incumbente'
+              when first_purchase_date < purchase_date then 'incumbente'
               else 'preco'
             end as reason,
             gap_pct
@@ -378,14 +389,14 @@ export function createCompetitiveAnalytics(database: AnalyticsDatabase) {
         with school_totals as (
           select
             ${opportunities.idSchool} as id_school,
-            coalesce(nullif(${opportunities.school}, ''), nullif(${schools.name}, '')) as school,
+            ${schoolNameExpression} as school,
             ${cityExpression} as city,
             count(*)::integer as total_orders
           from ${opportunities}
           left join ${schools} on ${schools.idSchool} = ${opportunities.idSchool}
           where ${opportunityScopeWhere()}
             and ${opportunities.supplierName} is not null
-          group by ${opportunities.idSchool}, school, city
+          group by ${opportunities.idSchool}, ${schoolNameExpression}, ${cityExpression}
           having count(*) >= 5
         ),
         supplier_orders as (
@@ -422,32 +433,25 @@ export function createCompetitiveAnalytics(database: AnalyticsDatabase) {
     },
 
     async getWinnerDiscount(): Promise<WinnerDiscount> {
-      const pairs = winnerDiscountPairsSql();
-      const [summaryResult, groupResult] = await Promise.all([
-        database.execute<WinnerDiscountSummaryRow>(sql`
-          with pairs as (${pairs})
-          select
-            count(*)::integer as pairs,
-            percentile_cont(0.5) within group (order by ratio)::double precision as median_ratio,
-            count(*) filter (where ratio < 1)::integer as below_ref_count,
-            count(*) filter (where ratio between 0.3 and 1.0)::integer as sanitized_pairs,
-            (100 - percentile_cont(0.5) within group (order by ratio) filter (where ratio between 0.3 and 1.0) * 100)::double precision as sanitized_median_discount_pct
-          from pairs
-        `),
-        database.execute<WinnerDiscountGroupRow>(sql`
-          with pairs as (${pairs})
-          select
-            expense_group,
-            count(*)::integer as pairs,
-            count(*) filter (where ratio between 0.3 and 1.0)::integer as sanitized_pairs,
-            percentile_cont(0.5) within group (order by ratio)::double precision as median_ratio,
-            (100 - percentile_cont(0.5) within group (order by ratio) filter (where ratio between 0.3 and 1.0) * 100)::double precision as sanitized_median_discount_pct
-          from pairs
-          group by expense_group
-          order by sanitized_pairs desc, pairs desc, expense_group asc
-        `)
-      ]);
-      return normalizeWinnerDiscount(summaryResult.rows[0], groupResult.rows);
+      // Uma varredura so: o total geral e cada grupo saem do mesmo "pairs"
+      // (antes eram duas consultas identicas de ~120 ms cada).
+      const result = await database.execute<WinnerDiscountGroupRow & { below_ref_count: number; is_total: number }>(sql`
+        with pairs as (${winnerDiscountPairsSql()})
+        select
+          expense_group,
+          grouping(expense_group)::integer as is_total,
+          count(*)::integer as pairs,
+          count(*) filter (where ratio < 1)::integer as below_ref_count,
+          count(*) filter (where ratio between 0.3 and 1.0)::integer as sanitized_pairs,
+          percentile_cont(0.5) within group (order by ratio)::double precision as median_ratio,
+          (100 - percentile_cont(0.5) within group (order by ratio) filter (where ratio between 0.3 and 1.0) * 100)::double precision as sanitized_median_discount_pct
+        from pairs
+        group by grouping sets ((), (expense_group))
+        order by is_total desc, sanitized_pairs desc, pairs desc, expense_group asc
+      `);
+      const totalRow = result.rows.find((row) => Number(row.is_total) === 1);
+      const groupRows = result.rows.filter((row) => Number(row.is_total) !== 1);
+      return normalizeWinnerDiscount(totalRow, groupRows);
     }
   };
 }

@@ -64,6 +64,16 @@ describe("PostgresQuotationSource", () => {
     });
   });
 
+  it("countQuotations devolve abertas e total sem montar lista", async () => {
+    const source = createPostgresQuotationSource(database);
+    const counts = await source.countQuotations();
+    const open = await source.listOpportunities({ situation: "open" });
+    const all = await source.listOpportunities({ situation: "all" });
+
+    expect(counts).toEqual({ open: open.total, total: all.total });
+    expect(counts).toEqual({ open: 2, total: 3 });
+  });
+
   it("situation watched isola por usuário", async () => {
     const [userA] = await database
       .insert(schema.users)

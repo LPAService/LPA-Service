@@ -74,8 +74,26 @@ export type QuotationProposalTarget = {
 const rmbhCountyIds = rmbhCounties.counties.map((county) => county.idCounty);
 const rmbhCityNames = new Set(rmbhCounties.counties.map((county) => normalizeScopeCity(county.name)));
 
-export function createPostgresQuotationSource(database: QuotationDatabase): OpportunitySource {
+export type QuotationCounts = { open: number; total: number };
+
+export type QuotationSource = OpportunitySource & {
+  /** Só as contagens (abertas / todas no escopo): uma consulta leve, sem facetas nem itens. */
+  countQuotations(): Promise<QuotationCounts>;
+};
+
+export function createPostgresQuotationSource(database: QuotationDatabase): QuotationSource {
   return {
+    async countQuotations() {
+      const result = await database.execute<{ open: number; total: number }>(sql`
+        select
+          count(*) filter (where ${quotations.proposalDeadline} >= now() and ${quotations.noLongerListedAt} is null)::integer as open,
+          count(*)::integer as total
+        from ${quotations}
+        where ${scopeWhere()}
+      `);
+      return { open: result.rows[0]?.open ?? 0, total: result.rows[0]?.total ?? 0 };
+    },
+
     async listOpportunities(filters = {}, page = {}) {
       const pageNumber = sanitizePositiveInteger(page.page, 1);
       const pageSize = Math.min(48, sanitizePositiveInteger(page.pageSize, 12));
