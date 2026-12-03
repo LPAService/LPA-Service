@@ -242,7 +242,8 @@ function buildWhere(filters: OpportunityFilters) {
   addPeriodCondition(conditions, filters.periodEnd, quotations.proposalDeadline, true, "before");
   if (query) {
     conditions.push(sql`(
-      strpos(lower(coalesce(${quotations.headline}, '')), lower(${query})) > 0
+      strpos(coalesce(${quotations.nuBudgetOrder}, ''), ${query}) > 0
+      or strpos(lower(coalesce(${quotations.headline}, '')), lower(${query})) > 0
       or strpos(lower(coalesce(${quotations.summary}, '')), lower(${query})) > 0
       or strpos(lower(coalesce(${quotations.schoolName}, '')), lower(${query})) > 0
       or strpos(lower(coalesce(${quotations.countyName}, '')), lower(${query})) > 0

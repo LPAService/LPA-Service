@@ -52,6 +52,19 @@ describe("PostgresQuotationSource", () => {
     expect(result.data.every((quotation) => quotation.canSubmitProposal)).toBe(true);
   });
 
+  it("a busca encontra a cotação pelo número do orçamento do portal (inteiro ou parte)", async () => {
+    const source = createPostgresQuotationSource(database);
+
+    await expect(source.listOpportunities({ query: "2026166001" })).resolves.toMatchObject({
+      total: 1,
+      data: [{ externalId: "quote-open-soon" }]
+    });
+    await expect(
+      source.listOpportunities({ query: "2026166003", situation: "closed" })
+    ).resolves.toMatchObject({ total: 1, data: [{ externalId: "quote-closed" }] });
+    await expect(source.listOpportunities({ query: "9999999999" })).resolves.toMatchObject({ total: 0 });
+  });
+
   it("mantém encerradas acessíveis por filtro explícito", async () => {
     const source = createPostgresQuotationSource(database);
 
