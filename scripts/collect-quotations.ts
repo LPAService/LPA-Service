@@ -34,3 +34,17 @@ const result = await collectOpenQuotations({
 });
 
 console.log(JSON.stringify(result));
+
+// Cadastro de escolas de MG segue a coleta (tela /escolas parte da tabela schools).
+// Falha aqui nao derruba a coleta: ela ja terminou e foi gravada.
+if (args.get("dry-run") !== true && args.get("no-schools") !== true) {
+  try {
+    const { db } = await import("@/lib/db");
+    const { CaixaEscolarClient } = await import("@/lib/collector/client");
+    const { syncSchoolsFromPortal } = await import("@/lib/collector/schools-sync");
+    const schools = await syncSchoolsFromPortal(db, new CaixaEscolarClient());
+    console.log(JSON.stringify({ schools }));
+  } catch (error) {
+    console.error("[escolas] sincronizacao do cadastro de escolas falhou:", error instanceof Error ? error.message : error);
+  }
+}

@@ -794,6 +794,7 @@ export class DrizzleQuotationRepository implements QuotationRepository {
 
   async upsertQuotation(record: QuotationRecord) {
     const categoryId = await this.categoryId(record.categorySlug);
+    await this.ensureSchool(record);
     const existing = await this.database.select({ id: quotations.id }).from(quotations).where(eq(quotations.externalId, record.externalId)).limit(1);
     const values = {
       externalId: record.externalId,
@@ -846,6 +847,24 @@ export class DrizzleQuotationRepository implements QuotationRepository {
     }
     await upsertBidForEnviQuotation(this.database, record);
     return existing.length === 0 ? "new" : "updated";
+  }
+
+  /**
+   * Toda cotacao tem escola em `schools` (a tela /escolas parte dessa tabela). Se a escola ainda
+   * nao existe, entra com o nome e o municipio da propria cotacao; se existe sem municipio
+   * (stub do historico), so completa o municipio. Nunca sobrescreve nome/regional/raw_json.
+   */
+  private async ensureSchool(record: QuotationRecord) {
+    await this.database.execute(sql`
+      insert into schools (id_school, name, id_county, city, raw_json)
+      values (${record.idSchool}, ${record.schoolName}, ${record.idCounty}, ${record.countyName},
+              ${JSON.stringify({ source: "quotations" })}::jsonb)
+      on conflict (id_school) do update
+         set id_county = excluded.id_county,
+             city = coalesce(nullif(schools.city, ''), excluded.city),
+             updated_at = now()
+       where schools.id_county is null and excluded.id_county is not null
+    `);
   }
 
   private async categoryId(slug: string) {

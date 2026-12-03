@@ -6,6 +6,7 @@ import {
   type QuotationCollectionResult,
   type QuotationCounty
 } from "@/lib/collector/quotations";
+import { syncSchoolsFromPortal, type SchoolsSyncResult } from "@/lib/collector/schools-sync";
 import type { CescomCatalogLoadResult } from "@/lib/catalog/cescom-loader";
 import rmbhCounties from "@/lib/collector/rmbh-counties.json";
 import mgCounties from "@/lib/collector/mg-counties.json";
@@ -18,6 +19,8 @@ export const DAILY_SYNC_DEADLINE_MS = 285_000;
 // Fatia reservada para o historico (collectOpportunities), para que a coleta de
 // cotacoes nao consuma a execucao inteira.
 export const DAILY_SYNC_OPPORTUNITIES_SLOT_MS = 45_000;
+// Fatia reservada para o cadastro de escolas de MG (1 chamada + municipios pendentes).
+export const DAILY_SYNC_SCHOOLS_SLOT_MS = 20_000;
 export const DAILY_SYNC_TIMEOUT_MS = DAILY_SYNC_DEADLINE_MS;
 export const DAILY_SYNC_RUNNING_WINDOW_MS = 330_000;
 const DAILY_SYNC_LOCK_KEY = 849_016_275;
@@ -57,6 +60,7 @@ export type DailySyncSummary = {
     errors: string[];
   };
   referenceCatalog?: CescomCatalogLoadResult;
+  schools?: SchoolsSyncResult;
 };
 
 export class DailySyncAlreadyRunningError extends Error {
@@ -97,6 +101,7 @@ type DailySyncDependencies = {
     errors: string[];
   }>;
   loadReferenceCatalog?: () => Promise<CescomCatalogLoadResult>;
+  syncSchools?: () => Promise<SchoolsSyncResult>;
   now?: () => number;
   timeoutMs?: number;
 };
@@ -161,6 +166,18 @@ export async function runDailySync(
         }
       } catch (error) {
         summary.errors.push({ message: `[Cotações abertas] ${errorMessage(error)}` });
+      }
+    }
+
+    // Depois das cotacoes: o cadastro de escolas herda o municipio delas.
+    if (activeDependencies.syncSchools) {
+      try {
+        summary.schools = await activeDependencies.syncSchools();
+        summary.errors.push(
+          ...summary.schools.errors.map((message) => ({ message: `[Escolas] ${message}` }))
+        );
+      } catch (error) {
+        summary.errors.push({ message: `[Escolas] ${errorMessage(error)}` });
       }
     }
 
@@ -354,7 +371,11 @@ async function createDefaultDependencies(startedAt: number, scope: DailySyncScop
       });
     },
     async collectQuotations() {
-      const remaining = DAILY_SYNC_DEADLINE_MS - (Date.now() - startedAt) - DAILY_SYNC_OPPORTUNITIES_SLOT_MS;
+      const remaining =
+        DAILY_SYNC_DEADLINE_MS -
+        (Date.now() - startedAt) -
+        DAILY_SYNC_OPPORTUNITIES_SLOT_MS -
+        DAILY_SYNC_SCHOOLS_SLOT_MS;
       return collectOpenQuotations({
         counties: scope.counties,
         runMode: quotationRunMode(scope),
@@ -365,6 +386,9 @@ async function createDefaultDependencies(startedAt: number, scope: DailySyncScop
     async dispatchNotifications() {
       const { dispatchQuotationNotifications } = await import("@/lib/notify/dispatch");
       return dispatchQuotationNotifications({ since: new Date(startedAt) });
+    },
+    async syncSchools() {
+      return syncSchoolsFromPortal(db, client, { timeBudgetMs: DAILY_SYNC_SCHOOLS_SLOT_MS - 5_000 });
     },
     async loadReferenceCatalog() {
       const { loadCescomCatalog } = await import("@/lib/catalog/cescom-loader");
