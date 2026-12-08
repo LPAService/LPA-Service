@@ -1,4 +1,4 @@
-import { and, desc, eq, lt, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, lt, sql } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import categoriesRaw from "@/lib/classification/categories.json";
 import { classifyOpportunity } from "@/lib/parsing/normalize";
@@ -20,6 +20,7 @@ const DEFAULT_TIME_BUDGET_RESERVE_MS = 15_000;
 const TIER1_ORDER = ["Ibirité", "Contagem", "Betim", "Belo Horizonte"];
 const OPEN_SUPPLIER_STATUS = "NAEN";
 const STATEWIDE_PAGE_SIZE = 100;
+const DEFAULT_CONCURRENCY = 4;
 const REQUIRED_CHANGE_SIGNAL_KEYS = ["dtProposalSubmission", "budgetStatus", "supplierStatus"] as const;
 const CHANGE_SIGNAL_KEYS = [
   "idSupplier",
@@ -54,6 +55,8 @@ export type CollectQuotationsOptions = {
   timeBudgetReserveMs?: number;
   nowFn?: () => number;
   runMode?: string;
+  /** Cotacoes de um municipio processadas ao mesmo tempo (detalhe + itens). Padrao 4. */
+  concurrency?: number;
 };
 
 export type QuotationCollectionResult = {
@@ -315,6 +318,10 @@ export async function collectOpenQuotations(options: CollectQuotationsOptions = 
     return collectOpenQuotationsWithClient(plan.client(client), repository, {
       ...options,
       counties: plan.counties,
+      // A ordem do plano vem do que falta coletar (banco x portal) e e refeita a cada execucao:
+      // o progresso fica gravado no proprio banco. Retomar de um cursor deixaria BH (e todo
+      // municipio ja visitado) esperando o rodizio dos ~500 municipios terminar.
+      resume: false,
       timeBudgetMs: budget > 0 ? Math.max(budget - listingMs, (options.timeBudgetReserveMs ?? DEFAULT_TIME_BUDGET_RESERVE_MS) + 5_000) : budget
     });
   }
@@ -330,7 +337,7 @@ export async function collectOpenQuotations(options: CollectQuotationsOptions = 
  */
 export async function planStatewideCollection(
   records: SummaryRecord[],
-  repository: Pick<QuotationRepository, "listCountiesWithOpenQuotations">
+  repository: Pick<QuotationRepository, "listCountiesWithOpenQuotations" | "listPendingExternalIds">
 ) {
   const byCounty = new Map<number, SummaryRecord[]>();
   const names = new Map<number, string>();
@@ -347,14 +354,32 @@ export async function planStatewideCollection(
   for (const id of names.keys()) {
     if (!names.get(id)) names.set(id, mgCountyName(id) ?? String(id));
   }
+  // Prazo mais proximo de cada municipio entre as cotacoes que ainda precisam ser coletadas
+  // (novas ou alteradas no portal). Sem o repositorio, tudo conta como pendente.
+  const pendingIds = repository.listPendingExternalIds ? await repository.listPendingExternalIds(records) : null;
+  const pendingDeadline = new Map<number, number>();
+  for (const record of records) {
+    if (typeof record.idCounty !== "number") continue;
+    if (pendingIds && !pendingIds.has(buildQuotationExternalId(record))) continue;
+    const deadline = parseDate(record.dtProposalSubmission ?? null)?.getTime() ?? Number.MAX_SAFE_INTEGER;
+    pendingDeadline.set(record.idCounty, Math.min(pendingDeadline.get(record.idCounty) ?? Number.MAX_SAFE_INTEGER, deadline));
+  }
   const counties: QuotationCounty[] = [...names.entries()]
     .map(([idCounty, name]) => ({ idCounty, name }))
     .sort((left, right) => {
+      // 1) quem tem trabalho pendente primeiro; 2) tier1; 3) prazo mais proximo; 4) idCounty (estavel)
+      const leftPending = pendingDeadline.has(left.idCounty) ? 0 : 1;
+      const rightPending = pendingDeadline.has(right.idCounty) ? 0 : 1;
+      if (leftPending !== rightPending) return leftPending - rightPending;
       const leftIndex = TIER1_ORDER.indexOf(left.name);
       const rightIndex = TIER1_ORDER.indexOf(right.name);
       const leftRank = leftIndex === -1 ? 99 : leftIndex;
       const rightRank = rightIndex === -1 ? 99 : rightIndex;
-      return leftRank - rightRank || left.idCounty - right.idCounty;
+      return (
+        leftRank - rightRank ||
+        (pendingDeadline.get(left.idCounty) ?? 0) - (pendingDeadline.get(right.idCounty) ?? 0) ||
+        left.idCounty - right.idCounty
+      );
     });
 
   return {
@@ -466,8 +491,18 @@ export async function collectOpenQuotationsWithClient(
           }
           const listing = await client.listOpenQuotations(county, page, options.pageSize ?? DEFAULT_PAGE_SIZE);
           if (listing.data.length === 0) break;
-          for (const record of listing.data) {
-            if (options.maxRecords && processed >= options.maxRecords) break;
+          const concurrency = Math.max(1, Math.floor(options.concurrency ?? DEFAULT_CONCURRENCY));
+          // Cada cotacao nova custa detalhe + itens (>= 2 chamadas); em fila unica sao ~1,7 s por
+          // cotacao e a execucao diaria (limite de 300 s) nao passa de ~100. O cliente ja espaça
+          // o inicio de cada chamada, entao varias cotacoes em voo cabem no mesmo ritmo.
+          for (let offset = 0; offset < listing.data.length; offset += concurrency) {
+            const batch: SummaryRecord[] = [];
+            for (const record of listing.data.slice(offset, offset + concurrency)) {
+              if (options.maxRecords && processed >= options.maxRecords) break;
+              batch.push(record);
+              processed += 1;
+            }
+            if (batch.length === 0) break;
             if (shouldStop()) {
               const message = `Orçamento de tempo atingido em ${county.name} página ${page}; próxima execução relerá a página e pulará cotações inalteradas.`;
               countyResult.status = "partial";
@@ -476,38 +511,39 @@ export async function collectOpenQuotationsWithClient(
               countyResult.errors.push({ message });
               return finishPartial(currentCursor, message);
             }
-            const externalId = buildQuotationExternalId(record);
-            seenInCounty.add(externalId);
-            result.found += 1;
-            countyResult.found += 1;
-            processed += 1;
-            try {
-              if (!await repository.shouldFetchQuotation(record)) {
-                result.skippedCount += 1;
-                countyResult.skippedCount += 1;
-                continue;
-              }
-              result.fetchedCount += 1;
-              countyResult.fetchedCount += 1;
-              const detail = await client.getBudgetDetail(record);
-              const items = await fetchQuotationItems(client, record, options.itemPageSize ?? DEFAULT_ITEM_PAGE_SIZE);
-              const quotation = buildQuotationRecord(record, detail, items);
-              if (!options.dryRun) {
-                const upsert = await repository.upsertQuotation(quotation);
-                if (upsert === "new") {
-                  result.newCount += 1;
-                  countyResult.newCount += 1;
-                } else {
-                  result.updatedCount += 1;
-                  countyResult.updatedCount += 1;
+            await Promise.all(batch.map(async (record) => {
+              const externalId = buildQuotationExternalId(record);
+              seenInCounty.add(externalId);
+              result.found += 1;
+              countyResult.found += 1;
+              try {
+                if (!await repository.shouldFetchQuotation(record)) {
+                  result.skippedCount += 1;
+                  countyResult.skippedCount += 1;
+                  return;
                 }
+                result.fetchedCount += 1;
+                countyResult.fetchedCount += 1;
+                const detail = await client.getBudgetDetail(record);
+                const items = await fetchQuotationItems(client, record, options.itemPageSize ?? DEFAULT_ITEM_PAGE_SIZE);
+                const quotation = buildQuotationRecord(record, detail, items);
+                if (!options.dryRun) {
+                  const upsert = await repository.upsertQuotation(quotation);
+                  if (upsert === "new") {
+                    result.newCount += 1;
+                    countyResult.newCount += 1;
+                  } else {
+                    result.updatedCount += 1;
+                    countyResult.updatedCount += 1;
+                  }
+                }
+              } catch (error) {
+                result.errorCount += 1;
+                const collectedError = { externalId, message: errorMessage(error) };
+                result.errors.push(collectedError);
+                countyResult.errors.push(collectedError);
               }
-            } catch (error) {
-              result.errorCount += 1;
-              const collectedError = { externalId, message: errorMessage(error) };
-              result.errors.push(collectedError);
-              countyResult.errors.push(collectedError);
-            }
+            }));
           }
           if ((options.maxRecords && processed >= options.maxRecords) || page >= (listing.meta?.totalPages ?? page)) break;
           await repository.saveCursor(runId, { countyId: county.idCounty, countyName: county.name, page: page + 1 });
@@ -709,6 +745,8 @@ export type QuotationRepository = {
   upsertQuotation(record: QuotationRecord): Promise<"new" | "updated">;
   reconcileCountyListing(countyId: number, openExternalIds: string[]): Promise<number>;
   listCountiesWithOpenQuotations?(): Promise<QuotationCounty[]>;
+  /** Das cotacoes listadas no portal, quais ainda precisam ser coletadas (novas ou alteradas). */
+  listPendingExternalIds?(records: SummaryRecord[]): Promise<Set<string>>;
 };
 
 export class DrizzleQuotationRepository implements QuotationRepository {
@@ -752,6 +790,24 @@ export class DrizzleQuotationRepository implements QuotationRepository {
       .where(eq(quotations.externalId, buildQuotationExternalId(record)))
       .limit(1);
     return existing ? shouldRefreshQuotationFromListing(record, existing.rawJson) : true;
+  }
+
+  async listPendingExternalIds(records: SummaryRecord[]) {
+    const stored = new Map<string, unknown>();
+    const ids = records.map(buildQuotationExternalId);
+    for (let index = 0; index < ids.length; index += 1000) {
+      const rows = await this.database
+        .select({ externalId: quotations.externalId, listing: sql<unknown>`coalesce(${quotations.rawJson} -> 'listing', ${quotations.rawJson})` })
+        .from(quotations)
+        .where(inArray(quotations.externalId, ids.slice(index, index + 1000)));
+      for (const row of rows) stored.set(row.externalId, row.listing);
+    }
+    const pending = new Set<string>();
+    for (const record of records) {
+      const externalId = buildQuotationExternalId(record);
+      if (!stored.has(externalId) || shouldRefreshQuotationFromListing(record, stored.get(externalId))) pending.add(externalId);
+    }
+    return pending;
   }
 
   async listCountiesWithOpenQuotations() {
