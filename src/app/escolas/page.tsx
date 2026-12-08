@@ -1,3 +1,4 @@
+import { GRANDE_BH_FILTER } from "@/lib/regions";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { NotificationBell } from "@/components/notification-bell";
@@ -189,10 +190,11 @@ export default async function EscolasPage({ searchParams }: PageProps) {
                 defaultValue={city ?? ""}
                 list="escolas-cidades"
                 name="city"
-                placeholder="Qualquer cidade de MG"
+                placeholder="Qualquer cidade de MG ou GRANDE BH"
                 autoComplete="off"
               />
               <datalist id="escolas-cidades">
+                <option value={GRANDE_BH_FILTER}>11 cidades da Grande BH</option>
                 {cities.map((c) => (
                   <option key={c} value={c} />
                 ))}

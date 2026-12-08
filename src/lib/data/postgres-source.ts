@@ -1,3 +1,4 @@
+import { grandeBhCondition, isGrandeBhFilter } from "@/lib/regions";
 import { sql, type SQL } from "drizzle-orm";
 import { isAllMinasScope } from "@/lib/scope";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
@@ -239,7 +240,9 @@ function buildWhere(filters: OpportunityFilters, scope: ScopeRegion) {
   const query = cleanFilter(filters.query);
 
   conditions.push(buildScopeWhere(scope));
-  if (city) {
+  if (city && isGrandeBhFilter(city)) {
+    conditions.push(grandeBhCondition(cityExpression));
+  } else if (city) {
     if (scope === "rmbh" && !rmbhCityNames.has(normalizeScopeCity(city))) {
       conditions.push(sql`false`);
     } else {

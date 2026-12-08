@@ -1,3 +1,4 @@
+import { grandeBhCondition, isGrandeBhFilter } from "@/lib/regions";
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import {
@@ -114,6 +115,7 @@ export async function listSchools(filters?: {
 
 /** Nome exato da cidade se existir; senao, busca por trecho do nome. */
 function cityCondition(term: string) {
+  if (isGrandeBhFilter(term)) return grandeBhCondition(sql`s.city`, sql`s.id_county`);
   return sql`(lower(s.city) = lower(${term}) or (
     strpos(lower(s.city), lower(${term})) > 0
     and not exists (select 1 from ${schools} sx where lower(sx.city) = lower(${term}))

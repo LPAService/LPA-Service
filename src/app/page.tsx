@@ -1,3 +1,4 @@
+import { GRANDE_BH_OPTION } from "@/lib/regions";
 import Link from "next/link";
 import { OpportunityCard } from "@/components/opportunity-card";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -104,7 +105,7 @@ export default async function Home({ searchParams }: PageProps) {
             <input className="field" defaultValue={filters.query} name="query" placeholder="🔎 Busque por item, escola ou fornecedor" />
           </label>
           {view !== "history" && <Select label="Situação" name="situation" options={[["open", "Abertas"], ["watched", "🔔 Acompanhadas"], ["closed", "Encerradas"], ["all", "Todas"]]} value={filters.situation} />}
-          <Select label="Cidade" name="city" options={result.facets.cities.map(x => [x, x])} value={filters.city} />
+          <Select label="Cidade" name="city" options={[GRANDE_BH_OPTION, ...result.facets.cities.map(x => [x, x])]} value={filters.city} />
           <Select label="Categoria" name="category" options={result.facets.categories.map(x => [x.slug, x.name])} value={filters.category} />
           <Select label="Escola" name="school" options={result.facets.schools.map(x => [x, x])} value={filters.school} />
           <button className="action-primary" type="submit">Buscar</button>

@@ -1,3 +1,4 @@
+import { grandeBhCondition, isGrandeBhFilter } from "@/lib/regions";
 import { sql, type SQL } from "drizzle-orm";
 import { isAllMinasScope } from "@/lib/scope";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
@@ -216,7 +217,8 @@ function buildWhere(filters: OpportunityFilters) {
   const school = clean(filters.school);
   const query = clean(filters.query);
   const situation = ["actionable", "blocked", "closed", "watched", "all"].includes(filters.situation ?? "") ? filters.situation : "open";
-  if (city) {
+  if (city && isGrandeBhFilter(city)) conditions.push(grandeBhCondition(quotations.countyName, quotations.idCounty));
+  else if (city) {
     if (!isAllMinasScope() && !rmbhCityNames.has(normalizeScopeCity(city))) conditions.push(sql`false`);
     else conditions.push(sql`lower(${quotations.countyName}) = lower(${city})`);
   }
